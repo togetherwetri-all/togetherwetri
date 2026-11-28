@@ -173,13 +173,13 @@ function renderBranchEvents(prefix) {
 }
 function memberCard(m) {
   return `<article class="member">
-    <div class="avatar">${m.photo ? `<img src="${esc(m.photo)}" alt="">` : `<img class="ph" src="mark.png" alt="">`}</div>
+    <div class="avatar">${m.photo ? `<img src="${esc(m.photo)}" alt="" onerror="this.onerror=null;this.className='ph';this.src='mark.png'">` : `<img class="ph" src="mark.png" alt="">`}</div>
     <div>
       <span class="role">${esc(t(m.role))}</span>
       <h3>${esc(t(m.name))}</h3>
-      <span class="aff">${esc(t(m.aff))}</span>
+      ${t(m.aff) ? `<span class="aff">${esc(t(m.aff))}</span>` : ""}
     </div>
-    <p class="bio">${esc(t(m.bio))}</p>
+    ${t(m.bio) ? `<p class="bio">${esc(t(m.bio))}</p>` : ""}
   </article>`;
 }
 function renderBranchMembers(prefix) {
@@ -199,11 +199,20 @@ function postHTML(p, i) {
   </button>`;
 }
 function renderPosts() {
-  const sorted = POSTS.map((p, i) => [p, i]).sort((a, b) => b[0].date.localeCompare(a[0].date));
+  // posts marked sample: true stay hidden unless SHOW_SAMPLE_POSTS is true in data.js
+  const showSamples = typeof SHOW_SAMPLE_POSTS !== "undefined" && SHOW_SAMPLE_POSTS;
+  const sorted = POSTS.map((p, i) => [p, i]).filter(([p]) => showSamples || !p.sample)
+    .sort((a, b) => b[0].date.localeCompare(a[0].date));
   const list = sorted.filter(([p]) => postFilter === "all" || p.cat === postFilter);
   $("#posts-list").innerHTML = list.length ? list.map(([p, i]) => postHTML(p, i)).join("")
-    : `<div style="grid-column:1/-1">${emptyHTML(L("No posts in this category yet.", "このカテゴリーの記事はまだありません。", "이 카테고리에는 아직 글이 없습니다."))}</div>`;
+    : `<div style="grid-column:1/-1">${emptyHTML(sorted.length
+      ? L("No posts in this category yet.", "このカテゴリーの記事はまだありません。", "이 카테고리에는 아직 글이 없습니다.")
+      : L("Posts are coming soon.", "記事は準備中です。", "글은 준비 중입니다."))}</div>`;
+  $("#post-filters").hidden = !sorted.length;
   $("#home-posts").innerHTML = sorted.slice(0, 3).map(([p, i]) => postHTML(p, i)).join("");
+  // the "From the newsletter" block on the Japan Branch overview appears only when there are posts
+  const homeBlock = $("#home-posts").closest("section");
+  if (homeBlock) homeBlock.hidden = !sorted.length;
   const cats = [["all", { en: "All", ja: "すべて", ko: "전체" }], ...Object.entries(POST_CATS)];
   $("#post-filters").innerHTML = cats.map(([id, label]) =>
     `<button type="button" id="pf-${id}" data-pf="${id}" aria-pressed="${id === postFilter}">${esc(t(label))}</button>`).join("");

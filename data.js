@@ -58,12 +58,12 @@ const SITE = {
 };
 
 const MEMBERS = [
-  { name: { en: "Sora Yamasaki/Sora Shin", ja: "山﨑蒼空", ko: "신소라" }, role: { en: "ROLE", ja: "役職" }, aff: { en: "Japan Institue for Health Security · YTL 2025 Osaka", ja: "国立健康危機管理研究機構 · YTL 2025年" }, bio: { en: "Having grown up in both Japan and Korea, Sora joined TogetherWeTri following her participation in the 2025 Osaka YTL Summit and helped establish its Japan branch. She aims to address healthcare and broader societal challenges from an international perspective, fostering collaboration among people with diverse cultural backgrounds and expertise to create lasting impact.", ja: "日韓両国で育った経験と2025年の大阪YTLサミットへの参加をきっかけにTogetherWeTriに加わり、日本支部の立ち上げに携わりました。異なる文化や専門性を持つ人々との連携を通じて、国際的な視点から医療や社会課題の解決に取り組み、持続的なインパクトを生み出すことを目指しています。" }, photo: "member-sora.jpg" },
-  { name: { en: "Mayu Kitahara", ja: "北原真悠", ko: "키타하라 마유" }, role: { en: "ROLE", ja: "役職" }, aff: { en: "Sophia University · YTL 2025 Osaka", ja: "所属 · YTL 2025年" }, bio: { en: "One or two sentences about this person's focus and why they joined.", ja: "専門分野や参加のきっかけを1〜2文で紹介します。" }, photo: "member-mayu.jpg" },
-  { name: { en: "Tamaki Hoshi", ja: "星たまき", ko: "호시 타마키" }, role: { en: "Head of PR", ja: "広報担当" }, aff: { en: "Kotonoha (research and writing) · YTL 2024 Busan", ja: "言の葉 · YTL 2024年" }, bio: { en: "Having grown up in the U.S., Tamaki developed an interest in Japan that extends beyond its borders, inspiring her to apply to YTL. As a writer and researcher, she hopes to contribute her expertise in history, sociology, and ethnography to explore societal challenges from a cross-cultural perspective. She is passionate about bringing diverse perspectives together and fostering a deeper understanding of Japan and its place in the world.", ja: "アメリカで育ち、国境を越えた視点から日本への理解を深めたいという思いからYTLに応募しました。ライター・リサーチャーとして、歴史学・社会学・民族誌学の専門性を活かし、多様な文化的背景や視点を持つ人々との協働を通じて、日本や社会が抱える課題を多角的に捉え、新たな視点やつながりを生み出すことを目指しています。" }, photo: "member-tamaki.jpg" },
-  { name: { en: "Member", ja: "氏名" }, role: { en: "ROLE", ja: "役職" }, aff: { en: "University / Organization · YTL 20XX", ja: "所属 · YTL 20XX年" }, bio: { en: "One or two sentences about this person's focus and why they joined.", ja: "専門分野や参加のきっかけを1〜2文で紹介します。" }, photo: "" },
-  { name: { en: "Member Name", ja: "氏名" }, role: { en: "Partnerships", ja: "渉外担当" }, aff: { en: "University / Organization · YTL 20XX", ja: "所属 · YTL 20XX年" }, bio: { en: "One or two sentences about this person's focus and why they joined.", ja: "専門分野や参加のきっかけを1〜2文で紹介します。" }, photo: "" },
-  { name: { en: "Member Name", ja: "氏名" }, role: { en: "Community", ja: "コミュニティ担当" }, aff: { en: "University / Organization · YTL 20XX", ja: "所属 · YTL 20XX年" }, bio: { en: "One or two sentences about this person's focus and why they joined.", ja: "専門分野や参加のきっかけを1〜2文で紹介します。" }, photo: "" }
+  { name: { en: "Sora Yamasaki/Sora Shin", ja: "山﨑蒼空", ko: "신소라" }, role: { en: "Head of External Affairs", ja: "渉外担当" }, aff: { en: "Japan Institute for Health Security · YTL 2025 Osaka", ja: "国立健康危機管理研究機構 · YTL 2025年" }, bio: { en: "Having grown up in both Japan and Korea, Sora joined TogetherWeTri following her participation in the 2025 Osaka YTL Summit and helped establish its Japan branch. She aims to address healthcare and broader societal challenges from an international perspective, fostering collaboration among people with diverse cultural backgrounds and expertise to create lasting impact.", ja: "日韓両国で育った経験と2025年の大阪YTLサミットへの参加をきっかけにTogetherWeTriに加わり、日本支部の立ち上げに携わりました。異なる文化や専門性を持つ人々との連携を通じて、国際的な視点から医療や社会課題の解決に取り組み、持続的なインパクトを生み出すことを目指しています。" }, photo: "member-sora.jpg" },
+  { name: { en: "Tamaki Hoshi", ja: "星たまき", ko: "호시 타마키" }, role: { en: "Head of PR", ja: "広報担当" }, aff: { en: "Kotonoha · YTL 2024 Busan", ja: "言の葉 · YTL 2024年" }, bio: { en: "Having grown up in the U.S., Tamaki developed an interest in Japan that extends beyond its borders, inspiring her to apply to YTL. As a writer and researcher, she hopes to contribute her expertise in history, sociology, and ethnography to explore societal challenges from a cross-cultural perspective. She is passionate about bringing diverse perspectives together and fostering a deeper understanding of Japan and its place in the world.", ja: "アメリカで育ち、国境を越えた視点から日本への理解を深めたいという思いからYTLに応募しました。ライター・リサーチャーとして、歴史学・社会学・民族誌学の専門性を活かし、多様な文化的背景や視点を持つ人々との協働を通じて、日本や社会が抱える課題を多角的に捉え、新たな視点やつながりを生み出すことを目指しています。" }, photo: "member-tamaki.jpg" },
+  { name: { en: "Mayu Kitahara", ja: "北原真悠", ko: "키타하라 마유" }, role: { en: "Head of Strategy and Planning", ja: "戦略・企画担当" }, aff: { en: "Sophia University · YTL 2025 Osaka", ja: "上智大学 · YTL 2025年" }, bio: { en: "", ja: "" }, photo: "member-mayu.jpg" },
+  { name: { en: "Alto Masuda" }, role: { en: "Member", ja: "メンバー", ko: "멤버" }, aff: { en: "", ja: "" }, bio: { en: "", ja: "" }, photo: "member-alto.jpg" },
+  { name: { en: "Jungen Ono", ja: "大野 準元" }, role: { en: "Member", ja: "メンバー", ko: "멤버" }, aff: { en: "Keio University, Graduate School of Economics", ja: "慶應義塾大学 経済学研究科" }, bio: { en: "", ja: "" }, photo: "member-jungen.jpg" },
+  { name: { en: "Haruka Satake", ja: "佐竹春香" }, role: { en: "Member", ja: "メンバー", ko: "멤버" }, aff: { en: "Nikkei Inc.", ja: "日本経済新聞社" }, bio: { en: "", ja: "" }, photo: "member-haruka.jpg" }
 ];
 const MEMBERS_ARE_PLACEHOLDERS = false;  // true shows a "Template" note above the member list
 
@@ -173,6 +173,9 @@ const POST_CATS = {
   explainer: { en: "Explainer", ja: "解説", ko: "해설", color: "#2C538E" },
   story: { en: "Member story", ja: "メンバーの声", ko: "멤버 이야기", color: "#28356A" }
 };
+// Posts with sample: true are hidden while SHOW_SAMPLE_POSTS is false. Real posts (sample: false) always show.
+const SHOW_SAMPLE_POSTS = false;
+
 const POSTS = [
   { date: "2026-10-01", cat: "newsletter", sample: true,
     title: { en: "Japan Branch Newsletter, Issue 1", ja: "日本支部ニュースレター 第1号" },
@@ -283,10 +286,11 @@ const KOREA_EVENTS = [
 
 // Korea Branch members (same format as MEMBERS). If empty, "coming soon" is shown.
 // Example: { name: { en: "Name", ja: "氏名", ko: "이름" }, role: { en: "Co-founder", ja: "共同創設者", ko: "공동 창립자" }, aff: { en: "...", ja: "...", ko: "..." }, bio: { en: "...", ja: "...", ko: "..." }, photo: "" },
-const KOREA_MEMBERS = [ { name: { en: "Seungbeom Ryan Son", ja: "Seungbeom Ryan Son", ko: "손승범" }, role: { en: "Co-founder", ja: "共同創設者", ko: "공동 창립자" }, aff: { en: "...", ja: "...", ko: "..." }, bio: { en: "...", ja: "...", ko: "..." }, photo: ""},
-  { name: { en: "Seoyeong Lee", ja: "Seoyeong Lee", ko: "이서영" }, role: { en: "Co-founder", ja: "共同創設者", ko: "공동 창립자" }, aff: { en: "...", ja: "...", ko: "..." }, bio: { en: "...", ja: "...", ko: "..." }, photo: "" },
-  { name: { en: "Gabi Kim", ja: "Gabi Kim", ko: "김가빈" }, role: { en: "Co-founder", ja: "共同創設者", ko: "공동 창립자" }, aff: { en: "...", ja: "...", ko: "..." }, bio: { en: "...", ja: "...", ko: "..." }, photo: "" },
-  { name: { en: "Name", ja: "氏名", ko: "이름" }, role: { en: "Role", ja: "役割", ko: "역할" }, aff: { en: "...", ja: "...", ko: "..." }, bio: { en: "...", ja: "...", ko: "..." }, photo: ""  }                     
+const KOREA_MEMBERS = [
+  { name: { en: "Gabin Kim", ja: "Gabin Kim", ko: "김가빈" }, role: { en: "Co-founder · Outreach Lead", ja: "共同創設者・アウトリーチ担当" }, aff: { en: "Korea International Cooperation Agency (KOICA) · YTL 2024", ja: "韓国国際協力団（KOICA） · YTL 2024年", ko: "한국국제협력단(KOICA) · YTL 2024" }, bio: { en: "", ja: "", ko: "" }, photo: "member-gabin.jpg" },
+  { name: { en: "Seungbeom Ryan Son", ja: "Seungbeom Ryan Son", ko: "손승범" }, role: { en: "Co-founder · Project Operations Lead", ja: "共同創設者・プロジェクト運営リード" }, aff: { en: "Seoul National University · YTL 2024", ja: "ソウル大学校 · YTL 2024年", ko: "서울대학교 · YTL 2024" }, bio: { en: "", ja: "", ko: "" }, photo: "member-ryan.jpg" },
+  { name: { en: "Seoyeong Lee", ja: "Seoyeong Lee", ko: "이서영" }, role: { en: "Co-founder · National Project Lead", ja: "共同創設者・全国プロジェクトリード" }, aff: { en: "UN Tourism · YTL 2024", ja: "UN Tourism · YTL 2024年" }, bio: { en: "", ja: "", ko: "" }, photo: "member-seoyeong.jpg" },
+  { name: { en: "Jaewon Kim", ja: "Jaewon Kim" }, role: { en: "Board Member", ja: "理事", ko: "이사" }, aff: { en: "Hankuk University of Foreign Studies · YTL 2025", ja: "韓国外国語大学校 · YTL 2025年", ko: "한국외국어대학교 · YTL 2025" }, bio: { en: "", ja: "", ko: "" }, photo: "member-jaewon.jpg" }
 ];
 
 // U.S. Branch events and members (same format as EVENTS and MEMBERS).
@@ -312,9 +316,10 @@ const US_EVENTS = [
     poster: "poster-boston0415.jpg" }
    
 ];
-const US_MEMBERS = [ 
-  { name: { en: "Matthew F. Fleming"}, role: { en: "ROLE", ja: "役職" }, aff: { en: "Affiliation · YTL 2024 Busan", ja: "所属 · YTL 2024年" }, bio: { en: "One or two sentences about this person's focus and why they joined.", ja: "専門分野や参加のきっかけを1〜2文で紹介します。" }, photo: "" },
-  { name: { en: "Deborah Jeong" }, role: { en: "ROLE", ja: "役職" }, aff: { en: "Affiliation · YTL 2024 Busan", ja: "所属 · YTL 2024年" }, bio: { en: "One or two sentences about this person's focus and why they joined.", ja: "専門分野や参加のきっかけを1〜2文で紹介します。" }, photo: "" },
+const US_MEMBERS = [
+  // Hidden for now, so the page shows "Member profiles are coming soon". To show them again, remove the // at the start of each line.
+  // { name: { en: "Matthew F. Fleming"}, role: { en: "ROLE", ja: "役職" }, aff: { en: "Affiliation · YTL 2024 Busan", ja: "所属 · YTL 2024年" }, bio: { en: "One or two sentences about this person's focus and why they joined.", ja: "専門分野や参加のきっかけを1〜2文で紹介します。" }, photo: "" },
+  // { name: { en: "Deborah Jeong" }, role: { en: "ROLE", ja: "役職" }, aff: { en: "Affiliation · YTL 2024 Busan", ja: "所属 · YTL 2024年" }, bio: { en: "One or two sentences about this person's focus and why they joined.", ja: "専門分野や参加のきっかけを1〜2文で紹介します。" }, photo: "" },
 ];
 
 
