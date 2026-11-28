@@ -227,6 +227,56 @@ function openPost(i) {
   openDialog($("#reader"));
 }
 
+/* ---------- recruitment notice (data.js: RECRUIT) ---------- */
+const recruitOpen = () => typeof RECRUIT !== "undefined" && RECRUIT && RECRUIT.open && RECRUIT.formUrl &&
+  (!RECRUIT.deadline || new Date() <= new Date(RECRUIT.deadline));
+function recruitDeadline() {
+  const d = new Date(RECRUIT.deadline);
+  const opt = { timeZone: "Asia/Tokyo" };
+  const ymd = new Intl.DateTimeFormat("en-CA", { ...opt, year: "numeric", month: "numeric", day: "numeric" }).formatToParts(d);
+  const get = (k) => ymd.find((x) => x.type === k).value;
+  const hm = new Intl.DateTimeFormat("en-GB", { ...opt, hour: "2-digit", minute: "2-digit" }).format(d);
+  const wd = new Intl.DateTimeFormat(LANG === "ja" ? "ja-JP" : LANG === "ko" ? "ko-KR" : "en-US", { ...opt, weekday: LANG === "en" ? "long" : "short" }).format(d);
+  const left = Math.max(0, Math.ceil((d - new Date()) / 86400000));
+  const date = LANG === "ja" ? `${get("year")}年${get("month")}月${get("day")}日（${wd}）${hm}`
+    : LANG === "ko" ? `${get("year")}년 ${get("month")}월 ${get("day")}일 (${wd}) ${hm}`
+    : `${wd}, ${new Intl.DateTimeFormat("en-US", { ...opt, month: "long", day: "numeric", year: "numeric" }).format(d)}, ${hm} JST`;
+  const days = left <= 1 ? L("Closes today", "本日締切", "오늘 마감") : L(`${left} days left`, `あと${left}日`, `${left}일 남음`);
+  return { date, days };
+}
+function renderRecruit() {
+  const open = recruitOpen();
+  $("#recruit-bar").hidden = !open;
+  $("#jp-recruit-block").hidden = !open;
+  $$("[data-recruit-inline]").forEach((a) => { a.hidden = !open; });
+  $$("[data-recruit-link]").forEach((a) => {
+    if (open) { a.href = RECRUIT.formUrl; a.target = "_blank"; a.rel = "noopener"; a.dataset.navOff = a.dataset.nav || a.dataset.navOff || ""; delete a.dataset.nav; }
+    else if (a.dataset.navOff) { a.dataset.nav = a.dataset.navOff; a.href = "#" + a.dataset.navOff; a.removeAttribute("target"); }
+  });
+  if (!open) return;
+  const dl = recruitDeadline();
+  const badge = L("Now recruiting", "募集中", "모집 중");
+  const apply = `<a class="btn" href="${esc(RECRUIT.formUrl)}" target="_blank" rel="noopener">${L("Apply now ↗", "応募フォーム ↗", "지원하기 ↗")}</a>`;
+  const guide = RECRUIT.guidelinesUrl ? `<a class="btn ghost" href="${esc(RECRUIT.guidelinesUrl)}" target="_blank" rel="noopener">${L("Guidelines (PDF) ↗", "募集要項（PDF） ↗", "모집 요강(PDF) ↗")}</a>` : "";
+  $("#recruit-bar-inner").innerHTML = `<span class="recruit-badge">${badge}</span>
+    <strong>${esc(t(RECRUIT.title))}</strong>
+    <span class="dl">${L("Deadline", "締切", "마감")}: ${dl.date} · ${dl.days}</span>
+    <span class="btns"><button type="button" class="btn ghost" data-recruit-jump>${L("Details", "詳しく見る", "자세히 보기")}</button>${apply}</span>`;
+  $("#jp-recruit").innerHTML = `<div>
+      <div class="head"><span class="recruit-badge">${badge}</span><span class="dl">${L("Deadline", "締切", "마감")}: ${dl.date}${L(" (", "（", " (")}${dl.days}${L(")", "）", ")")}</span></div>
+      <h2>${esc(t(RECRUIT.title))}</h2>
+      <p class="muted">${esc(t(RECRUIT.lead))}</p>
+      <ul class="details">${(RECRUIT.details || []).map((x) => `<li>${esc(t(x))}</li>`).join("")}</ul>
+      <div class="btns">${apply}${guide}</div>
+    </div>
+    <div class="depts">${(RECRUIT.departments || []).map((x) => `<div class="dept"><b>${esc(t(x.name))}</b><span>${esc(t(x.desc))}</span></div>`).join("")}
+      ${RECRUIT.note ? `<p class="note-s">${esc(t(RECRUIT.note))}</p>` : ""}</div>`;
+  $$("[data-recruit-inline]").forEach((a) => {
+    a.href = RECRUIT.formUrl; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = L(`2027 Core Members: apply by ${dl.date} ↗`, `2027年度メンバー募集中（締切 ${dl.date}） ↗`, `2027년 운영 멤버 모집 중 (마감 ${dl.date}) ↗`);
+  });
+}
+
 /* ---------- members ---------- */
 function renderMembers() {
   $("#members-note").hidden = !(typeof MEMBERS_ARE_PLACEHOLDERS !== "undefined" && MEMBERS_ARE_PLACEHOLDERS);
@@ -435,7 +485,7 @@ function applyLinks() {
   });
 }
 function renderAll() {
-  renderEvents(); renderBranchEvents("kr"); renderBranchEvents("us"); renderPosts(); renderMembers(); renderBranchMembers("kr"); renderBranchMembers("us");
+  renderRecruit(); renderEvents(); renderBranchEvents("kr"); renderBranchEvents("us"); renderPosts(); renderMembers(); renderBranchMembers("kr"); renderBranchMembers("us");
   renderTopics(); renderEmails(); renderSubscribe(); setSubmitLabel(); renderSocial();
   $("#c-msg").placeholder = L("How can we help?", "ご用件をご記入ください。", "문의 내용을 입력해 주세요.");
 }
@@ -520,6 +570,12 @@ window.addEventListener("resize", closeSecMenu);
 /* ---------- clicks ---------- */
 document.addEventListener("click", (ev) => {
   const tg = ev.target.closest(".sec-toggle"); if (tg) { openSecMenu(tg); return; }
+  const rj = ev.target.closest("[data-recruit-jump]");
+  if (rj) {
+    go("japan");
+    requestAnimationFrame(() => { const el = $("#jp-recruit"); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 150, behavior: "smooth" }); });
+    return;
+  }
   const jump = ev.target.closest("[data-jump]");
   if (jump) { closeSecMenu(); const el = document.getElementById(jump.dataset.jump); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   if (secToggle && !ev.target.closest("#sec-menu")) closeSecMenu();

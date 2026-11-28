@@ -647,6 +647,34 @@ html[data-lang="ja"] .home-hero h1, html[data-lang="ko"] .home-hero h1 { max-wid
   .home-hero .hero-art > img, .kr-hero .hero-art > img { height: 150px; object-fit: cover; }
   .home-hero .hero-art > img { object-position: 47% 50%; }
 }
+/* ---- recruitment notice ---- */
+.recruit-strip { padding: 18px 0 56px; }
+@media (max-width: 760px) { .recruit-strip { padding-bottom: 48px; } }
+.recruit-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px 18px; border-radius: 18px;
+  background: linear-gradient(90deg, #FCEDED 0%, #EEF3FC 100%); border: 1px solid #F1CACA; }
+.recruit-badge { font: 700 .75rem/1 var(--f-body); letter-spacing: .04em; color: #fff; background: var(--red); padding: 7px 11px; border-radius: 999px; white-space: nowrap; }
+.recruit-bar strong { color: var(--navy); font-size: var(--s-md, 1.05rem); }
+.recruit-bar .dl { color: var(--muted); font-size: var(--s-sm); }
+.recruit-bar .btns { margin-left: auto; gap: 8px; }
+.recruit-bar .btn { padding-block: 9px; }
+.recruit-card { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; padding: 28px; border-radius: 24px;
+  background: #fff; border: 2px solid var(--red); box-shadow: 0 10px 30px rgba(20,47,76,.08); }
+.recruit-card h2 { color: var(--navy); margin: 10px 0 8px; max-width: none; font-size: clamp(1.35rem, 2.4vw, 1.85rem); }
+.recruit-card .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.recruit-card .dl { font-weight: 700; color: var(--red); font-size: var(--s-sm); }
+.recruit-card ul.details { margin: 14px 0 0; padding-left: 1.1em; color: var(--ink); font-size: var(--s-sm); display: grid; gap: 6px; }
+.recruit-card .depts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content: start; }
+.recruit-card .dept { background: var(--sky-soft); border-radius: 14px; padding: 12px 14px; }
+.recruit-card .dept b { display: block; color: var(--navy); font-size: var(--s-sm); margin-bottom: 4px; }
+.recruit-card .dept span { color: var(--muted); font-size: var(--s-xs, .8rem); line-height: 1.5; }
+.recruit-card .note-s { grid-column: 1 / -1; color: var(--muted); font-size: var(--s-xs, .8rem); margin: 0; }
+.recruit-card .btns { margin-top: 18px; }
+.recruit-inline { display: inline-block; margin-top: 6px; font-weight: 700; color: var(--red); font-size: var(--s-sm); }
+@media (max-width: 760px) {
+  .recruit-card { grid-template-columns: 1fr; padding: 20px; }
+  .recruit-card .depts { grid-template-columns: 1fr; }
+  .recruit-bar .btns { margin-left: 0; }
+}
 </style>
 </head>
 <body>
@@ -703,6 +731,11 @@ html[data-lang="ja"] .home-hero h1, html[data-lang="ko"] .home-hero h1 { max-wid
       <span>TOKYO<b id="t-tokyo">--:--</b></span>
       <span>WASHINGTON, D.C.<b id="t-dc">--:--</b></span>
     </div>
+  </section>
+
+  <!-- Recruitment notice (content and deadline in data.js: RECRUIT) -->
+  <section class="recruit-strip" id="recruit-bar" hidden>
+    <div class="wrap"><div class="recruit-bar" id="recruit-bar-inner"></div></div>
   </section>
 
   <section class="block" style="padding-top:24px">
@@ -1172,6 +1205,9 @@ html[data-lang="ja"] .home-hero h1, html[data-lang="ko"] .home-hero h1 { max-wid
 
   <!-- Overview -->
   <div class="sub-view" data-view="japan">
+  <section class="block" id="jp-recruit-block" style="padding-bottom:0" hidden>
+    <div class="wrap"><div class="recruit-card" id="jp-recruit"></div></div>
+  </section>
   <section class="block">
     <div class="wrap">
       <div class="block-head">
@@ -1344,7 +1380,7 @@ html[data-lang="ja"] .home-hero h1, html[data-lang="ko"] .home-hero h1 { max-wid
           <span class="eyebrow"><span class="en">Join the team</span><span class="ja">運営メンバー募集</span><span class="ko">운영 멤버 모집</span></span>
           <h2><span class="en">Join the Japan Branch team</span><span class="ja">日本支部の運営メンバーになろう</span><span class="ko">일본 지부 운영 멤버가 되어 주세요</span></h2>
           <p><span class="en">Help plan events, write for the newsletter or run local projects.</span><span class="ja">イベント企画、ニュースレター執筆、地域プロジェクトの運営に関わることができます。</span><span class="ko">행사 기획, 뉴스레터 작성, 지역 프로젝트 운영에 참여할 수 있습니다.</span></p>
-          <a class="btn light" href="#contact" data-nav="contact" data-topic="join" style="margin-top:6px"><span class="en">Apply</span><span class="ja">応募する</span><span class="ko">지원하기</span></a>
+          <a class="btn light" href="#contact" data-nav="contact" data-topic="join" data-recruit-link style="margin-top:6px"><span class="en">Apply</span><span class="ja">応募する</span><span class="ko">지원하기</span></a>
         </div>
         <div class="tigers" aria-hidden="true"><img src="hanul.png" alt=""><img src="hank.png" alt=""><img src="haru.png" alt=""></div>
       </div></div>
@@ -1756,7 +1792,7 @@ html[data-lang="ja"] .home-hero h1, html[data-lang="ko"] .home-hero h1 { max-wid
           <span class="eyebrow"><svg aria-hidden="true"><use href="#bars"/></svg><span class="en">Ways to get involved</span><span class="ja">参加の方法</span><span class="ko">참여 방법</span></span>
           <div>
             <div class="way"><h3><span class="en">Attend an event</span><span class="ja">イベントに参加する</span><span class="ko">행사에 참여하기</span></h3><p><span class="en">The easiest way to meet the network. Pick one from the Japan Branch events page.</span><span class="ja">ネットワークと出会う一番の近道です。日本支部のイベントページからお選びください。</span><span class="ko">네트워크를 만나는 가장 쉬운 방법입니다. 일본 지부 행사 페이지에서 골라 보세요.</span></p></div>
-            <div class="way"><h3><span class="en">Join the team</span><span class="ja">運営メンバーになる</span><span class="ko">운영 멤버 되기</span></h3><p><span class="en">Help plan events, write for the newsletter or run local projects.</span><span class="ja">イベント企画、ニュースレター執筆、地域プロジェクトの運営に関わることができます。</span><span class="ko">행사 기획, 뉴스레터 작성, 지역 프로젝트 운영에 참여할 수 있습니다.</span></p></div>
+            <div class="way"><h3><span class="en">Join the team</span><span class="ja">運営メンバーになる</span><span class="ko">운영 멤버 되기</span></h3><p><span class="en">Help plan events, write for the newsletter or run local projects.</span><span class="ja">イベント企画、ニュースレター執筆、地域プロジェクトの運営に関わることができます。</span><span class="ko">행사 기획, 뉴스레터 작성, 지역 프로젝트 운영에 참여할 수 있습니다.</span></p><a class="recruit-inline" data-recruit-inline hidden></a></div>
             <div class="way"><h3><span class="en">Partner with us</span><span class="ja">連携する</span><span class="ko">협력하기</span></h3><p><span class="en">Universities, companies, local governments and NGOs can co-host sessions or support projects.</span><span class="ja">大学・企業・自治体・NGOの皆さまと、セッションの共催やプロジェクト支援で連携します。</span><span class="ko">대학·기업·지자체·NGO와 세션 공동 개최나 프로젝트 지원으로 협력합니다.</span></p></div>
             <div class="way"><h3><span class="en">Speak or mentor</span><span class="ja">登壇・メンターとして関わる</span><span class="ko">연사·멘토로 참여하기</span></h3><p><span class="en">Share your experience in diplomacy, policy, industry or technology with young participants.</span><span class="ja">外交・政策・産業・技術分野での経験を、若い参加者に共有してください。</span><span class="ko">외교·정책·산업·기술 분야의 경험을 젊은 참가자들과 나누어 주세요.</span></p></div>
           </div>

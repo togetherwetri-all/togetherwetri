@@ -57,6 +57,34 @@ const SITE = {
   ]
 };
 
+// ------------------------------------------------------------------
+// Recruitment notice. While open is true and the deadline has not passed, it is shown
+// on Home and at the top of the Japan Branch page, and the "Apply" buttons open formUrl.
+// It disappears by itself after the deadline. Set open: false to hide it earlier.
+// ------------------------------------------------------------------
+const RECRUIT = {
+  open: true,
+  deadline: "2026-12-20T23:59:00+09:00",
+  formUrl: "https://forms.gle/ESrGfyAmFS3Mzc9u6",
+  guidelinesUrl: "https://drive.google.com/file/d/1vHoHmc-tL1V7GGlRJJIp-DfhmASf8wsG/view?usp=sharing",
+  title: { en: "Japan Branch is recruiting Core Members for 2027", ja: "日本支部 2027年度 運営メンバー募集" },
+  lead: { en: "Join us to plan and run monthly dialogue programs with scholars, politicians and business leaders, and two regional programs a year (2027 candidates: Hiroshima, Okinawa and Sendai).",
+          ja: "毎月1回の対話プログラム（学者・政治家・実業家などによる講演企画）と、年2回の地方開催プログラム（2027年候補地：広島・沖縄・仙台）を一緒に企画・運営するメンバーを募集しています。" },
+  details: [
+    { en: "Term: January 1 – December 31, 2027 (renewable; you can lead a department from your second year)", ja: "活動期間：2027年1月1日〜12月31日（年次更新あり／2年目以降は各部署のリーダーも可能）" },
+    { en: "Who can apply: university and graduate students and working professionals (assigned to your preferred department); high school students can join as Support Committee members", ja: "募集対象：大学生・大学院生・社会人（希望部署に配属）、高校生（サポート委員として参画可）" },
+    { en: "Selection: application through Google Form and one interview", ja: "選考：Googleフォームからの書類提出＋面談1回" }
+  ],
+  departments: [
+    { name: { en: "Strategy & Planning*", ja: "企画・戦略部*" }, desc: { en: "Planning and running projects; participant satisfaction surveys", ja: "事業計画・企画立案と実行、参加者満足度フィードバック調査の実施" } },
+    { name: { en: "Finance & External Affairs*", ja: "財務・渉外部*" }, desc: { en: "Grant applications, corporate sponsorship, budget management and external partnerships", ja: "助成金申請・企業協賛の交渉、予算管理・財務報告、外部パートナーシップの構築" } },
+    { name: { en: "Public Relations*", ja: "広報部*" }, desc: { en: "Media relations, social media, and university and grassroots exchange partnerships", ja: "メディア発信・SNS運用、大学協定・民間交流の推進" } },
+    { name: { en: "Human Talent & Community", ja: "人財部" }, desc: { en: "Social events and team building; member engagement and community", ja: "親睦会・レクリエーションの企画、メンバーのエンゲージメント向上・コミュニティ運営" } }
+  ],
+  note: { en: "*Applicants must hold permanent residency or citizenship in Japan, the ROK or the U.S. Human Talent & Community has no nationality or residency requirement.",
+          ja: "*日本・大韓民国・米国の永住権または国籍を提示できる方のみ応募可能です。人財部には国籍・永住権等の条件はありません。" }
+};
+
 const MEMBERS = [
   { name: { en: "Sora Yamasaki/Sora Shin", ja: "山﨑蒼空", ko: "신소라" }, role: { en: "Head of External Affairs", ja: "渉外担当" }, aff: { en: "Japan Institute for Health Security · YTL 2025 Osaka", ja: "国立健康危機管理研究機構 · YTL 2025年" }, bio: { en: "Having grown up in both Japan and Korea, Sora joined TogetherWeTri following her participation in the 2025 Osaka YTL Summit and helped establish its Japan branch. She aims to address healthcare and broader societal challenges from an international perspective, fostering collaboration among people with diverse cultural backgrounds and expertise to create lasting impact.", ja: "日韓両国で育った経験と2025年の大阪YTLサミットへの参加をきっかけにTogetherWeTriに加わり、日本支部の立ち上げに携わりました。異なる文化や専門性を持つ人々との連携を通じて、国際的な視点から医療や社会課題の解決に取り組み、持続的なインパクトを生み出すことを目指しています。" }, photo: "member-sora.jpg" },
   { name: { en: "Tamaki Hoshi", ja: "星たまき", ko: "호시 타마키" }, role: { en: "Head of PR", ja: "広報担当" }, aff: { en: "Kotonoha · YTL 2024 Busan", ja: "言の葉 · YTL 2024年" }, bio: { en: "Having grown up in the U.S., Tamaki developed an interest in Japan that extends beyond its borders, inspiring her to apply to YTL. As a writer and researcher, she hopes to contribute her expertise in history, sociology, and ethnography to explore societal challenges from a cross-cultural perspective. She is passionate about bringing diverse perspectives together and fostering a deeper understanding of Japan and its place in the world.", ja: "アメリカで育ち、国境を越えた視点から日本への理解を深めたいという思いからYTLに応募しました。ライター・リサーチャーとして、歴史学・社会学・民族誌学の専門性を活かし、多様な文化的背景や視点を持つ人々との協働を通じて、日本や社会が抱える課題を多角的に捉え、新たな視点やつながりを生み出すことを目指しています。" }, photo: "member-tamaki.jpg" },
@@ -290,7 +318,7 @@ const KOREA_MEMBERS = [
   { name: { en: "Gabin Kim", ja: "Gabin Kim", ko: "김가빈" }, role: { en: "Co-founder · Outreach Lead", ja: "共同創設者・アウトリーチ担当" }, aff: { en: "Korea International Cooperation Agency (KOICA) · YTL 2024", ja: "韓国国際協力団（KOICA） · YTL 2024年", ko: "한국국제협력단(KOICA) · YTL 2024" }, bio: { en: "", ja: "", ko: "" }, photo: "member-gabin.jpg" },
   { name: { en: "Seungbeom Ryan Son", ja: "Seungbeom Ryan Son", ko: "손승범" }, role: { en: "Co-founder · Project Operations Lead", ja: "共同創設者・プロジェクト運営リード" }, aff: { en: "Seoul National University · YTL 2024", ja: "ソウル大学校 · YTL 2024年", ko: "서울대학교 · YTL 2024" }, bio: { en: "", ja: "", ko: "" }, photo: "member-ryan.jpg" },
   { name: { en: "Seoyeong Lee", ja: "Seoyeong Lee", ko: "이서영" }, role: { en: "Co-founder · National Project Lead", ja: "共同創設者・全国プロジェクトリード" }, aff: { en: "UN Tourism · YTL 2024", ja: "UN Tourism · YTL 2024年" }, bio: { en: "", ja: "", ko: "" }, photo: "member-seoyeong.jpg" },
-  { name: { en: "Jaewon Kim", ja: "Jaewon Kim" }, role: { en: "Board Member", ja: "理事", ko: "이사" }, aff: { en: "Hankuk University of Foreign Studies · YTL 2025", ja: "韓国外国語大学校 · YTL 2025年", ko: "한국외국어대학교 · YTL 2025" }, bio: { en: "", ja: "", ko: "" }, photo: "member-jaewon.jpg" }
+  { name: { en: "Jaewon Kim", ja: "Jaewon Kim" }, role: { en: "Board Member", ja: "理事", ko: "이사" }, aff: { en: "Hankuk University of Foreign Studies · YTL 2025", ja: "韓国外国語大学校 · YTL 2025年", ko: "한국외국어대학교 · YTL 2025" }, bio: { en: "", ja: "", ko: "" }, photo: "member-jaewon.png" }
 ];
 
 // U.S. Branch events and members (same format as EVENTS and MEMBERS).
