@@ -675,6 +675,7 @@ html[data-lang="ja"] .home-hero h1, html[data-lang="ko"] .home-hero h1 { max-wid
   .recruit-card .depts { grid-template-columns: 1fr; }
   .recruit-bar .btns { margin-left: 0; }
 }
+.ev-more { display: flex; justify-content: center; margin-top: 24px; }
 </style>
 </head>
 <body>
@@ -820,9 +821,9 @@ html[data-lang="ja"] .home-hero h1, html[data-lang="ko"] .home-hero h1 { max-wid
         <article class="branch us">
           <div class="branch-art"><img class="sky" src="banner-us.webp" width="900" height="480" alt=""><span class="flagbar">U.S. · 米国 · 미국</span><img class="tiger" src="hank.png" width="150" height="139" alt=""></div>
           <div class="branch-body">
-            <span class="since"><span class="en">Coming soon</span><span class="ja">準備中</span><span class="ko">준비 중</span></span>
+            <span class="since"><span class="en">Since 2026</span><span class="ja">2026年〜</span><span class="ko">2026년부터</span></span>
             <h3><span class="en">U.S. Branch</span><span class="ja">米国支部</span><span class="ko">미국 지부</span></h3>
-            <p><span class="en">We are preparing a branch in the United States. YTL alumni and students in the U.S. who want to help launch it are welcome.</span><span class="ja">米国での支部立ち上げを準備しています。立ち上げに関わりたい米国在住のYTL修了生・学生を歓迎します。</span><span class="ko">미국 지부 출범을 준비하고 있습니다. 함께 만들어 갈 미국의 YTL 수료생과 학생을 환영합니다.</span></p>
+            <p><span class="en">Active since 2026, the U.S. Branch connects American students, young professionals and local communities with peers in Korea and Japan through dialogues with universities and partners.</span><span class="ja">2026年に本格始動した米国支部は、大学やパートナー団体との対話イベントを通じて、米国の学生・若手社会人・地域社会を韓国・日本の仲間とつなぎます。</span><span class="ko">2026년 본격적으로 활동을 시작한 미국 지부는 대학 및 파트너 단체와의 대화 행사를 통해 미국의 학생·청년 직장인·지역사회를 한국·일본의 동료들과 연결합니다.</span></p>
             <div class="btns">
               <a class="btn" href="#us" data-nav="us"><span class="en">U.S. Branch page →</span><span class="ja">米国支部のページへ →</span><span class="ko">미국 지부 페이지로 →</span></a>
             </div>
@@ -1267,6 +1268,7 @@ html[data-lang="ja"] .home-hero h1, html[data-lang="ko"] .home-hero h1 { max-wid
         <a class="btn ghost" href="#japan-events" data-nav="japan-events"><span class="en">All events</span><span class="ja">すべてのイベント</span><span class="ko">모든 행사</span></a>
       </div>
       <div class="ev-list" id="home-events"></div>
+      <div class="ev-more"><a class="btn ghost" href="#japan-events" data-nav="japan-events"><span class="en">See all events →</span><span class="ja">すべてのイベントを見る →</span><span class="ko">모든 행사 보기 →</span></a></div>
     </div>
   </section>
 
@@ -1449,6 +1451,20 @@ html[data-lang="ja"] .home-hero h1, html[data-lang="ko"] .home-hero h1 { max-wid
   </section>
 
   <section class="block tint">
+    <div class="wrap">
+      <div class="aeif-card">
+        <img src="aeif-award.jpg" alt="" loading="lazy">
+        <div style="display:grid;gap:10px;justify-items:start">
+          <span class="eyebrow"><svg aria-hidden="true"><use href="#bars"/></svg><span class="en">AEIF Project</span><span class="ja">AEIF採択事業</span><span class="ko">AEIF 사업</span></span>
+          <h2><span class="en">Funded by the U.S. Department of State</span><span class="ja">米国国務省の助成を受けた事業</span><span class="ko">미국 국무부 지원 사업</span></h2>
+          <p class="muted"><span class="en">From August 2025 to September 2026, the Korea Branch carried out an Alumni Engagement Innovation Fund (AEIF) project, including eight regional cooperation roundtables in Korea and Japan.</span><span class="ja">2025年8月から2026年9月まで、韓国支部は同窓生エンゲージメント・イノベーション基金（AEIF）の事業を実施し、韓国と日本で8回の地域協力ラウンドテーブルを開きました。</span><span class="ko">2025년 8월부터 2026년 9월까지 한국 지부는 동문 참여 혁신 기금(AEIF) 사업을 수행하며, 한국과 일본에서 8회의 지역 협력 라운드테이블을 개최했습니다.</span></p>
+          <a class="btn ghost" href="#about-aeif" data-nav="about-aeif"><span class="en">See the AEIF project →</span><span class="ja">AEIF採択事業の詳細を見る →</span><span class="ko">AEIF 사업 자세히 보기 →</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
     <div class="wrap split">
       <div class="block-head" style="margin-bottom:0">
         <span class="eyebrow"><svg aria-hidden="true"><use href="#bars"/></svg><span class="en">Highlights</span><span class="ja">活動の様子</span><span class="ko">활동 모습</span></span>
@@ -1465,7 +1481,7 @@ html[data-lang="ja"] .home-hero h1, html[data-lang="ko"] .home-hero h1 { max-wid
     </div>
   </section>
 
-  <section class="block">
+  <section class="block tint">
     <div class="wrap">
       <div class="block-head-row">
         <div class="block-head">
@@ -1475,20 +1491,7 @@ html[data-lang="ja"] .home-hero h1, html[data-lang="ko"] .home-hero h1 { max-wid
         <a class="btn ghost" href="#korea-events" data-nav="korea-events"><span class="en">All events</span><span class="ja">すべてのイベント</span><span class="ko">모든 행사</span></a>
       </div>
       <div class="ev-list" id="kr-home-events"></div>
-    </div>
-  </section>
-
-  <section class="block tint">
-    <div class="wrap">
-      <div class="aeif-card">
-        <img src="aeif-award.jpg" alt="" loading="lazy">
-        <div style="display:grid;gap:10px;justify-items:start">
-          <span class="eyebrow"><svg aria-hidden="true"><use href="#bars"/></svg><span class="en">AEIF Project</span><span class="ja">AEIF採択事業</span><span class="ko">AEIF 사업</span></span>
-          <h2><span class="en">Funded by the U.S. Department of State</span><span class="ja">米国国務省の助成を受けた事業</span><span class="ko">미국 국무부 지원 사업</span></h2>
-          <p class="muted"><span class="en">From August 2025 to September 2026, the Korea Branch carried out an Alumni Engagement Innovation Fund (AEIF) project, including eight regional cooperation roundtables in Korea and Japan.</span><span class="ja">2025年8月から2026年9月まで、韓国支部は同窓生エンゲージメント・イノベーション基金（AEIF）の事業を実施し、韓国と日本で8回の地域協力ラウンドテーブルを開きました。</span><span class="ko">2025년 8월부터 2026년 9월까지 한국 지부는 동문 참여 혁신 기금(AEIF) 사업을 수행하며, 한국과 일본에서 8회의 지역 협력 라운드테이블을 개최했습니다.</span></p>
-          <a class="btn ghost" href="#about-aeif" data-nav="about-aeif"><span class="en">See the AEIF project →</span><span class="ja">AEIF採択事業の詳細を見る →</span><span class="ko">AEIF 사업 자세히 보기 →</span></a>
-        </div>
-      </div>
+      <div class="ev-more"><a class="btn ghost" href="#korea-events" data-nav="korea-events"><span class="en">See all events →</span><span class="ja">すべてのイベントを見る →</span><span class="ko">모든 행사 보기 →</span></a></div>
     </div>
   </section>
 
@@ -1600,8 +1603,7 @@ html[data-lang="ja"] .home-hero h1, html[data-lang="ko"] .home-hero h1 { max-wid
     <div class="wrap">
       <div class="block-head">
         <span class="eyebrow"><svg aria-hidden="true"><use href="#bars"/></svg><span class="en">What we do</span><span class="ja">活動内容</span><span class="ko">활동 내용</span></span>
-        <h2><span class="en">What the U.S. Branch will do</span><span class="ja">米国支部の活動（予定）</span><span class="ko">미국 지부의 활동 (예정)</span></h2>
-        <p class="muted"><span class="en">The U.S. Branch is in preparation. These are the activities we plan to start with.</span><span class="ja">米国支部は立ち上げ準備中です。まずは次の活動から始める予定です。</span><span class="ko">미국 지부는 출범을 준비하고 있습니다. 먼저 다음 활동부터 시작할 예정입니다.</span></p>
+        <h2><span class="en">How the U.S. Branch works</span><span class="ja">米国支部の活動</span><span class="ko">미국 지부의 활동</span></h2>
       </div>
       <div class="programs has-mz">
         <span class="mz mz-peek mz-programs" data-say="Hi!" aria-hidden="true"><img src="hank-peek.png" alt=""></span>
@@ -1633,11 +1635,12 @@ html[data-lang="ja"] .home-hero h1, html[data-lang="ko"] .home-hero h1 { max-wid
     <div class="wrap split">
       <div class="block-head" style="margin-bottom:0">
         <span class="eyebrow"><svg aria-hidden="true"><use href="#bars"/></svg><span class="en">Get involved</span><span class="ja">参加の方法</span><span class="ko">참여 방법</span></span>
-        <h2><span class="en">Help us launch the branch</span><span class="ja">立ち上げに参加する</span><span class="ko">출범에 함께하기</span></h2>
-        <p class="muted"><span class="en">We are looking for people in the United States who want to help start the branch.</span><span class="ja">米国で支部の立ち上げに関わってくださる方を募集しています。</span><span class="ko">미국에서 지부 출범에 함께할 분을 찾고 있습니다.</span></p>
+        <h2><span class="en">Get involved with the U.S. Branch</span><span class="ja">米国支部に参加する</span><span class="ko">미국 지부와 함께하기</span></h2>
+        <p class="muted"><span class="en">The U.S. Branch holds dialogues with universities and partners in the United States. There are several ways to take part.</span><span class="ja">米国支部は、米国の大学やパートナー団体と対話イベントを開催しています。関わり方はさまざまです。</span><span class="ko">미국 지부는 미국의 대학 및 파트너 단체와 대화 행사를 열고 있습니다. 다양한 방법으로 함께할 수 있습니다.</span></p>
       </div>
       <div>
-        <div class="way"><h3><span class="en">Join the launch team</span><span class="ja">立ち上げメンバーになる</span><span class="ko">출범 멤버 되기</span></h3><p><span class="en">Help plan the first U.S. events and set up the branch.</span><span class="ja">米国での最初のイベントの企画や、支部の体制づくりに関わってください。</span><span class="ko">미국 첫 행사 기획과 지부 체계 마련에 함께해 주세요.</span></p></div>
+        <div class="way"><h3><span class="en">Attend an event</span><span class="ja">イベントに参加する</span><span class="ko">행사에 참여하기</span></h3><p><span class="en">Join our dialogues and panel discussions. Upcoming events are listed on the Events tab.</span><span class="ja">対話イベントやパネルディスカッションにご参加ください。予定はイベントタブでお知らせします。</span><span class="ko">대화 행사와 패널 토론에 참여해 주세요. 일정은 행사 탭에서 안내합니다.</span></p></div>
+        <div class="way"><h3><span class="en">Join the team</span><span class="ja">運営メンバーになる</span><span class="ko">운영 멤버 되기</span></h3><p><span class="en">Help plan events and grow the branch's network in the United States.</span><span class="ja">イベントの企画や、米国でのネットワークづくりに関わってください。</span><span class="ko">행사 기획과 미국 내 네트워크 확장에 함께해 주세요.</span></p></div>
         <div class="way"><h3><span class="en">Host on your campus</span><span class="ja">大学で開催する</span><span class="ko">캠퍼스에서 개최하기</span></h3><p><span class="en">Bring a trilateral dialogue to your university or student group.</span><span class="ja">あなたの大学や学生団体で、日米韓の対話セッションを開いてください。</span><span class="ko">당신의 대학이나 학생 단체에서 한미일 대화 세션을 열어 주세요.</span></p></div>
         <div class="way"><h3><span class="en">Connect partners</span><span class="ja">パートナーをつなぐ</span><span class="ko">파트너 연결하기</span></h3><p><span class="en">Introduce organizations that work on U.S.–ROK–Japan relations.</span><span class="ja">日米韓関係に取り組む団体をご紹介ください。</span><span class="ko">한미일 관계를 다루는 단체를 소개해 주세요.</span></p></div>
       </div>
@@ -1654,6 +1657,7 @@ html[data-lang="ja"] .home-hero h1, html[data-lang="ko"] .home-hero h1 { max-wid
         <a class="btn ghost" href="#us-events" data-nav="us-events"><span class="en">All events</span><span class="ja">すべてのイベント</span><span class="ko">모든 행사</span></a>
       </div>
       <div class="ev-list" id="us-home-events"></div>
+      <div class="ev-more"><a class="btn ghost" href="#us-events" data-nav="us-events"><span class="en">See all events →</span><span class="ja">すべてのイベントを見る →</span><span class="ko">모든 행사 보기 →</span></a></div>
     </div>
   </section>
 
@@ -1662,8 +1666,8 @@ html[data-lang="ja"] .home-hero h1, html[data-lang="ko"] .home-hero h1 { max-wid
       <div class="cta"><div class="cta-inner">
         <div style="display:grid;gap:12px;justify-items:start">
           <span class="eyebrow"><span class="en">U.S. Branch</span><span class="ja">米国支部</span><span class="ko">미국 지부</span></span>
-          <h2><span class="en">Help us launch the U.S. Branch</span><span class="ja">米国支部の立ち上げに参加しよう</span><span class="ko">미국 지부 출범에 함께해 주세요</span></h2>
-          <p><span class="en">Tell us a little about yourself and how you would like to be involved.</span><span class="ja">簡単な自己紹介と、どのように関わりたいかをお知らせください。</span><span class="ko">간단한 자기소개와 참여하고 싶은 방식을 알려 주세요.</span></p>
+          <h2><span class="en">Take part in the U.S. Branch</span><span class="ja">米国支部の活動に参加しよう</span><span class="ko">미국 지부 활동에 함께하세요</span></h2>
+          <p><span class="en">Come to an event, join the team, or co-host a dialogue at your university.</span><span class="ja">イベントへの参加、運営メンバーとしての活動、大学での対話イベントの共催など、関わり方はさまざまです。</span><span class="ko">행사 참여, 운영 멤버 활동, 대학에서의 대화 행사 공동 개최 등 다양한 방법으로 함께할 수 있습니다.</span></p>
           <a class="btn light" href="#contact" data-nav="contact" data-topic="us" style="margin-top:6px"><span class="en">Get in touch</span><span class="ja">お問い合わせ</span><span class="ko">문의하기</span></a>
         </div>
         <div class="tigers" aria-hidden="true"><img src="hanul.png" alt=""><img src="hank.png" alt=""><img src="haru.png" alt=""></div>
@@ -1696,8 +1700,8 @@ html[data-lang="ja"] .home-hero h1, html[data-lang="ko"] .home-hero h1 { max-wid
       <div class="cta"><div class="cta-inner">
         <div style="display:grid;gap:12px;justify-items:start">
           <span class="eyebrow"><span class="en">U.S. Branch</span><span class="ja">米国支部</span><span class="ko">미국 지부</span></span>
-          <h2><span class="en">Help us launch the U.S. Branch</span><span class="ja">米国支部の立ち上げに参加しよう</span><span class="ko">미국 지부 출범에 함께해 주세요</span></h2>
-          <p><span class="en">Tell us a little about yourself and how you would like to be involved.</span><span class="ja">簡単な自己紹介と、どのように関わりたいかをお知らせください。</span><span class="ko">간단한 자기소개와 참여하고 싶은 방식을 알려 주세요.</span></p>
+          <h2><span class="en">Take part in the U.S. Branch</span><span class="ja">米国支部の活動に参加しよう</span><span class="ko">미국 지부 활동에 함께하세요</span></h2>
+          <p><span class="en">Come to an event, join the team, or co-host a dialogue at your university.</span><span class="ja">イベントへの参加、運営メンバーとしての活動、大学での対話イベントの共催など、関わり方はさまざまです。</span><span class="ko">행사 참여, 운영 멤버 활동, 대학에서의 대화 행사 공동 개최 등 다양한 방법으로 함께할 수 있습니다.</span></p>
           <a class="btn light" href="#contact" data-nav="contact" data-topic="us" style="margin-top:6px"><span class="en">Get in touch</span><span class="ja">お問い合わせ</span><span class="ko">문의하기</span></a>
         </div>
         <div class="tigers" aria-hidden="true"><img src="hanul.png" alt=""><img src="hank.png" alt=""><img src="haru.png" alt=""></div>
@@ -1722,8 +1726,8 @@ html[data-lang="ja"] .home-hero h1, html[data-lang="ko"] .home-hero h1 { max-wid
       <div class="cta"><div class="cta-inner">
         <div style="display:grid;gap:12px;justify-items:start">
           <span class="eyebrow"><span class="en">U.S. Branch</span><span class="ja">米国支部</span><span class="ko">미국 지부</span></span>
-          <h2><span class="en">Help us launch the U.S. Branch</span><span class="ja">米国支部の立ち上げに参加しよう</span><span class="ko">미국 지부 출범에 함께해 주세요</span></h2>
-          <p><span class="en">Tell us a little about yourself and how you would like to be involved.</span><span class="ja">簡単な自己紹介と、どのように関わりたいかをお知らせください。</span><span class="ko">간단한 자기소개와 참여하고 싶은 방식을 알려 주세요.</span></p>
+          <h2><span class="en">Take part in the U.S. Branch</span><span class="ja">米国支部の活動に参加しよう</span><span class="ko">미국 지부 활동에 함께하세요</span></h2>
+          <p><span class="en">Come to an event, join the team, or co-host a dialogue at your university.</span><span class="ja">イベントへの参加、運営メンバーとしての活動、大学での対話イベントの共催など、関わり方はさまざまです。</span><span class="ko">행사 참여, 운영 멤버 활동, 대학에서의 대화 행사 공동 개최 등 다양한 방법으로 함께할 수 있습니다.</span></p>
           <a class="btn light" href="#contact" data-nav="contact" data-topic="us" style="margin-top:6px"><span class="en">Get in touch</span><span class="ja">お問い合わせ</span><span class="ko">문의하기</span></a>
         </div>
         <div class="tigers" aria-hidden="true"><img src="hanul.png" alt=""><img src="hank.png" alt=""><img src="haru.png" alt=""></div>
