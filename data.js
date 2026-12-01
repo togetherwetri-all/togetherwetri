@@ -9,7 +9,7 @@
    - Contact form topics .......................... TOPICS
    - Korea Branch events and members .............. KOREA_EVENTS / KOREA_MEMBERS (near the bottom)
    - U.S. Branch events and members ............... US_EVENTS / US_MEMBERS (at the bottom)
-   - AEIF project activities (detail pop-ups) ..... AEIF_EVENTS (at the bottom)
+   - AEIF project activities (detail pop-ups) ..... AEIF_EVENTS (at the bottom; the Tokyo program is TOKYO_PROGRAM)
 
    Rules
    1. Always wrap text in "double quotes". To use " inside text, write \".
@@ -243,10 +243,82 @@ const TOPICS = [
 ];
 
 // ------------------------------------------------------------------
+// Tokyo Trilateral Engagement Program (March 4–8, 2026).
+// Shown in the Korea Branch events and on the "AEIF Project" page (AEIF_EVENTS at the bottom).
+// ------------------------------------------------------------------
+const TOKYO_PROGRAM =
+  { date: "2026-03-04 ~ 2026-03-08", format: "In person", langs: "EN",
+    title: { en: "Tokyo Trilateral Engagement Program", ja: "東京トライラテラル・エンゲージメント・プログラム", ko: "도쿄 한미일 교류 프로그램" },
+    place: { en: "Tokyo", ja: "東京", ko: "도쿄" },
+    desc: { en: "Five days in Tokyo that expanded TogetherWeTri into Japan, building on the roundtables in Gwangju and Busan. Alongside two public dialogues at Lakeland University Japan, the team met embassies, members of the National Diet, student, policy and academic partners, discussing priorities such as supply chain resilience, critical minerals and emerging technology, and laid the groundwork for the Japan Branch.",
+            ja: "光州・釜山でのラウンドテーブルに続き、TogetherWeTriの活動を日本へと広げた東京での5日間。レイクランド大学ジャパンでの2つの公開ダイアローグに加え、両国大使館、国会議員、学生団体、政策・学術分野のパートナーと面会し、サプライチェーンの強靭化、重要鉱物、新興技術などの優先分野について意見を交わしながら、日本支部の土台をつくりました。",
+            ko: "광주·부산 라운드테이블에 이어 TogetherWeTri의 활동을 일본으로 확장한 도쿄에서의 5일. 레이크랜드대학교 재팬에서 열린 두 차례의 공개 대화와 함께 양국 대사관, 일본 국회의원, 학생 단체, 정책·학계 파트너를 만나 공급망 회복력, 핵심 광물, 신흥 기술 등 우선 분야를 논의하고 일본 지부의 기반을 마련했습니다." },
+    participants: { en: "Cooperation Dialogue 80+ · Sports Diplomacy Dialogue 40+ · 7 meetings and exchanges", ja: "協力ダイアローグ80名以上・スポーツ外交ダイアローグ40名以上・面会と交流7件", ko: "협력 대화 80명 이상 · 스포츠 외교 대화 40명 이상 · 면담 및 교류 7건" },
+    organizer: { en: "TogetherWeTri", ja: "TogetherWeTri", ko: "TogetherWeTri" },
+    schedule: [
+      { day: { en: "March 5 (Thu) · Meetings and exchanges", ja: "3月5日（木）面会・交流", ko: "3월 5일 (목) 면담 및 교류" } },
+      { en: "Embassy of the Republic of Korea in Japan — Minister Counselor (Public Diplomacy) Lee Jung Ho and Second Secretary Lee Hawon", ja: "駐日大韓民国大使館 — Lee Jung Ho 公使参事官（公共外交）、Lee Hawon 二等書記官", ko: "주일 대한민국 대사관 — Lee Jung Ho 공사참사관(공공외교), Lee Hawon 2등서기관" },
+      { en: "U.S. Embassy Tokyo — Public Diplomacy Officer Sarah Belousov and First Secretary Juan Manuel Cammarano (Political Section)", ja: "在日米国大使館 — Sarah Belousov 広報担当官、Juan Manuel Cammarano 一等書記官（政治部）", ko: "주일 미국 대사관 — Sarah Belousov 공공외교관, Juan Manuel Cammarano 1등서기관(정무)" },
+      { en: "GR Japan (luncheon meeting)", ja: "GR Japan（昼食会）", ko: "GR Japan (오찬 미팅)" },
+      { en: "Temple University Japan, Institute of Contemporary Asian Studies — joint seminar led by Professor Benoit Hardy-Chartrand", ja: "テンプル大学ジャパン 現代アジア研究所 — Benoit Hardy-Chartrand 教授による合同セミナー", ko: "템플대학교 재팬 현대아시아연구소 — Benoit Hardy-Chartrand 교수와의 공동 세미나" },
+      { day: { en: "March 6 (Fri)", ja: "3月6日（金）", ko: "3월 6일 (금)" } },
+      { en: "Tour of the National Diet and lunch meeting with Representative Koki Ozora", ja: "国会見学と大空幸星 衆議院議員との昼食会", ko: "일본 국회 견학 및 오조라 고키 중의원 의원과의 오찬 미팅" },
+      { en: "Public dialogue: YTL U.S.–ROK–Japan Cooperation Dialogue in Tokyo (Lakeland University Japan, hybrid, 80+ participants)", ja: "公開ダイアローグ：YTL U.S.–ROK–Japan Cooperation Dialogue in Tokyo（レイクランド大学ジャパン、ハイブリッド、80名以上）", ko: "공개 대화: YTL U.S.–ROK–Japan Cooperation Dialogue in Tokyo (레이크랜드대학교 재팬, 하이브리드, 80명 이상)" },
+      { day: { en: "March 7 (Sat)", ja: "3月7日（土）", ko: "3월 7일 (토)" } },
+      { en: "Japan-America Student Conference (JASC)", ja: "日米学生会議（JASC）", ko: "일미학생회의 (JASC)" },
+      { en: "Meeting with Professor Yasuyo Sakata (Kanda University of International Studies) and Ms. Misato Nagakawa (Deputy Director, Wake Up Japan) at Hosei University", ja: "Yasuyo Sakata 教授（神田外語大学）、Misato Nagakawa 氏（Wake Up Japan 副代表）との面会（法政大学）", ko: "Yasuyo Sakata 교수(간다외어대학), Misato Nagakawa (Wake Up Japan 부대표)와의 면담 (호세이대학교)" },
+      { day: { en: "March 8 (Sun)", ja: "3月8日（日）", ko: "3월 8일 (일)" } },
+      { en: "Public dialogue: Trilateral Sports Diplomacy Dialogue in Tokyo (Lakeland University Japan, 40+ participants)", ja: "公開ダイアローグ：Trilateral Sports Diplomacy Dialogue in Tokyo（レイクランド大学ジャパン、40名以上）", ko: "공개 대화: Trilateral Sports Diplomacy Dialogue in Tokyo (레이크랜드대학교 재팬, 40명 이상)" }
+    ],
+    gallery: [
+      { src: "tokyo0306-1.jpg", en: "Cooperation Dialogue (March 6)", ja: "協力ダイアローグ（3月6日）", ko: "협력 대화 (3월 6일)" },
+      { src: "tokyo0308-1.jpg", en: "Sports Diplomacy Dialogue (March 8)", ja: "スポーツ外交ダイアローグ（3月8日）", ko: "스포츠 외교 대화 (3월 8일)" },
+      { src: "tokyo0304-1.jpg", en: "Embassy of the Republic of Korea in Japan", ja: "駐日大韓民国大使館", ko: "주일 대한민국 대사관" },
+      { src: "tokyo0304-2.jpg", en: "Meeting with Representative Koki Ozora", ja: "大空幸星 衆議院議員との面会", ko: "오조라 고키 의원과의 면담" },
+      { src: "tokyo0304-3.jpg", en: "Japan-America Student Conference (JASC)", ja: "日米学生会議（JASC）", ko: "일미학생회의 (JASC)" },
+      { src: "tokyo0304-4.jpg", en: "GR Japan", ja: "GR Japan", ko: "GR Japan" },
+      { src: "tokyo0304-5.jpg", en: "Joint seminar at Temple University Japan", ja: "テンプル大学ジャパンでの合同セミナー", ko: "템플대학교 재팬 공동 세미나" },
+      { src: "tokyo0304-6.jpg", en: "Meeting with Professor Sakata and Ms. Nagakawa", ja: "Sakata 教授・Nagakawa 氏との面会", ko: "Sakata 교수·Nagakawa 씨와의 면담" }
+    ],
+    video: ["https://youtu.be/sIRlnjUECDs", "https://youtu.be/BWPahOFDPqM"],
+    report: "report-tokyo0304.pdf" };
+
+// ------------------------------------------------------------------
 // Korea Branch events (same format as EVENTS above; add Korean text with ko).
 //   links: [ { en: "...", ja: "...", ko: "...", url: "https://..." } ]   media coverage / related links
 // ------------------------------------------------------------------
 const KOREA_EVENTS = [
+  { date: "2026-08-12", time: "12:00–15:30 KST", format: "In person", langs: "EN / KO",
+    title: { en: "2026 TogetherWeTri Seoul Vision Forum: Youth, AI, and Economic Security in U.S.–ROK–Japan Trilateral Cooperation",
+             ja: "2026 TogetherWeTri ソウル・ビジョン・フォーラム：日米韓協力における若者・AI・経済安全保障",
+             ko: "2026 TogetherWeTri 서울 비전 포럼: 한미일 협력 속의 청년, AI, 경제안보" },
+    place: { en: "American Diplomacy House Seoul", ja: "American Diplomacy House Seoul（ソウル）", ko: "American Diplomacy House Seoul" },
+    desc: { en: "A forum on youth, AI and economic security in U.S.–ROK–Japan cooperation. After keynotes from the Ministry of Foreign Affairs of Korea, the Korea Economic Research Institute and the Chey Institute for Advanced Studies, participants ran SWOT analyses of trilateral cooperation, developed ideas on responsible AI, strategic technologies and youth public diplomacy, and closed with a Youth Vision Declaration.",
+            ja: "日米韓協力における若者・AI・経済安全保障をテーマにしたフォーラム。韓国外交部、韓国経済研究院（KERI）、崔鍾賢学術院による基調講演の後、参加者が日米韓協力のSWOT分析を行い、責任あるAI、戦略技術、若者による公共外交についてのアイデアをまとめ、最後に「ユース・ビジョン宣言」を発表しました。",
+            ko: "한미일 협력 속의 청년, AI, 경제안보를 주제로 한 포럼입니다. 외교부, 한국경제인협회 한국경제연구원(KERI), 최종현학술원의 기조 발표에 이어 참가자들이 한미일 협력에 대한 SWOT 분석을 진행하고, 책임 있는 AI·전략 기술·청년 공공외교에 관한 아이디어를 도출한 뒤 '청년 비전 선언'으로 마무리했습니다." },
+    participants: { en: "97 participants", ja: "97名が参加", ko: "97명 참가" },
+    organizer: { en: "TogetherWeTri Korea Branch", ja: "TogetherWeTri 韓国支部", ko: "TogetherWeTri 한국 지부" },
+    support: { en: "U.S. Embassy Seoul", ja: "在韓米国大使館", ko: "주한미국대사관" },
+    schedule: [
+      { time: "12:00–13:00", en: "Registration, networking and light refreshments", ja: "受付・ネットワーキング・軽食", ko: "등록, 네트워킹 및 다과" },
+      { time: "13:00–13:20", en: "Opening and welcome remarks — host: Seoyeong Lee (TogetherWeTri Co-Founder); opening remarks: Adam Hennings (Acting Director of Public Engagement, U.S. Embassy Seoul)", ja: "開会・歓迎の挨拶 — 司会：Seoyeong Lee（TogetherWeTri 共同創設者）／開会挨拶：Adam Hennings（在韓米国大使館 パブリック・エンゲージメント部長代行）", ko: "개회 및 환영사 — 사회: 이서영 (TogetherWeTri 공동 창립자) / 개회사: Adam Hennings (주한미국대사관 공공참여 담당 국장 대행)" },
+      { time: "13:20–14:20", en: "Part 1: U.S.–ROK–Japan Cooperation in the Age of AI and Economic Security — keynotes by Jio Kang (Director, ROK-U.S.-Japan Trilateral Cooperation Team, MOFA Korea), Wonkyu Shin (Research Fellow and Head, Global Economic Research Team, FKI KERI) and DongHo Chung (Program Manager, Chey Institute for Advanced Studies); moderator: Gabi Kim (TogetherWeTri Co-Founder)", ja: "第1部：AIと経済安全保障の時代の日米韓協力 — 基調講演：Jio Kang（韓国外交部 韓米日協力チーム長）、Wonkyu Shin（韓国経済人協会 韓国経済研究院 グローバル経済研究チーム長）、DongHo Chung（崔鍾賢学術院 プログラムマネージャー）／モデレーター：Gabi Kim（TogetherWeTri 共同創設者）", ko: "1부: AI와 경제안보 시대의 한미일 협력 — 기조 발표: Jio Kang (외교부 한미일협력팀장), Wonkyu Shin (한국경제인협회 한국경제연구원 글로벌경제연구팀장), DongHo Chung (최종현학술원 프로그램 매니저) / 모더레이터: 김가빈 (TogetherWeTri 공동 창립자)" },
+      { time: "14:20–14:30", en: "Break", ja: "休憩", ko: "휴식" },
+      { time: "14:30–15:10", en: "Part 2: Roundtable discussion, youth perspectives and group reports", ja: "第2部：ラウンドテーブル、若者の視点、グループ発表", ko: "2부: 라운드테이블 토론, 청년의 시각 및 그룹 발표" },
+      { time: "15:10–15:30", en: "Part 3: Youth Vision Declaration", ja: "第3部：ユース・ビジョン宣言", ko: "3부: 청년 비전 선언" }
+    ],
+    gallery: [
+      { src: "seoul0812-1.jpg", en: "Group photo", ja: "集合写真", ko: "단체 사진" },
+      { src: "seoul0812-2.jpg", en: "Opening session", ja: "開会", ko: "개회" },
+      { src: "seoul0812-3.jpg", en: "Keynote session", ja: "基調講演", ko: "기조 발표" },
+      { src: "seoul0812-4.jpg", en: "Panel discussion moderated by Gabi Kim", ja: "パネルディスカッション（モデレーター：Gabi Kim）", ko: "패널 토론 (모더레이터: 김가빈)" },
+      { src: "seoul0812-5.jpg", en: "Youth–expert roundtable", ja: "若者と専門家のラウンドテーブル", ko: "청년–전문가 라운드테이블" },
+      { src: "seoul0812-6.jpg", en: "Speakers and organizers", ja: "登壇者と運営メンバー", ko: "연사 및 운영진" }
+    ],
+    poster: "poster-seoul0812.jpg", report: "report-seoul0812.pdf" },
+
+  TOKYO_PROGRAM,
+
   { date: "2025-12-19 ~ 2025-12-20", format: "In person", langs: "EN / KO",
     title: { en: "YTL Regional Cooperation Roundtable in Busan", ja: "YTL地域協力ラウンドテーブル in 釜山", ko: "YTL 지역 협력 라운드테이블 in 부산" },
     place: { en: "Busan American Corner, Pukyong National University", ja: "釜山アメリカン・コーナー（国立釜慶大学校）", ko: "부산 아메리칸 코너 (국립부경대학교)" },
@@ -352,34 +424,6 @@ const US_MEMBERS = [
 
 
 
-// AEIF project activities that open a detail pop-up on the "AEIF Project" page (same format as EVENTS).
-const AEIF_EVENTS = [
-  { date: "2026-03-04 ~ 2026-03-08", format: "In person", langs: "EN",
-    title: { en: "Tokyo Trilateral Engagement Program", ja: "東京トライラテラル・エンゲージメント・プログラム", ko: "도쿄 한미일 교류 프로그램" },
-    place: { en: "Tokyo", ja: "東京", ko: "도쿄" },
-    desc: { en: "Five days in Tokyo that expanded TogetherWeTri into Japan. Alongside two public dialogues, the team met diplomatic, policy, academic and civil-society partners to discuss priorities such as supply chain resilience, critical minerals and emerging technology, and to lay the groundwork for the Japan Branch.",
-            ja: "TogetherWeTriの活動を日本へと広げた東京での5日間。2つの公開ダイアローグに加え、外交・政策・学術・市民社会のパートナーと面会し、サプライチェーンの強靭化、重要鉱物、新興技術などの優先分野について意見を交わしながら、日本支部の土台をつくりました。",
-            ko: "TogetherWeTri의 활동을 일본으로 확장한 도쿄에서의 5일. 두 차례의 공개 대화와 함께 외교·정책·학계·시민사회 파트너를 만나 공급망 회복력, 핵심 광물, 신흥 기술 등 우선 분야를 논의하고, 일본 지부의 기반을 마련했습니다." },
-    organizer: { en: "TogetherWeTri", ja: "TogetherWeTri", ko: "TogetherWeTri" },
-    schedule: [
-      { day: { en: "March 5 (Thu) · Meetings and exchanges", ja: "3月5日（木）面会・交流", ko: "3월 5일 (목) 면담 및 교류" } },
-      { en: "Embassy of the Republic of Korea in Japan", ja: "駐日大韓民国大使館", ko: "주일 대한민국 대사관" },
-      { en: "U.S. Embassy Tokyo (Public Diplomacy and Political Sections)", ja: "在日米国大使館（広報・文化交流部、政治部）", ko: "주일 미국 대사관 (공공외교·정무 담당)" },
-      { en: "GR Japan", ja: "GR Japan", ko: "GR Japan" },
-      { en: "Temple University Japan, Institute of Contemporary Asian Studies (joint seminar)", ja: "テンプル大学ジャパン 現代アジア研究所（合同セミナー）", ko: "템플대학교 재팬 현대아시아연구소 (공동 세미나)" },
-      { day: { en: "March 6 (Fri)", ja: "3月6日（金）", ko: "3월 6일 (금)" } },
-      { en: "National Diet of Japan (tour and meeting with members of the House of Representatives)", ja: "国会（見学と衆議院議員との面会）", ko: "일본 국회 (견학 및 중의원 의원 면담)" },
-      { en: "Public dialogue: YTL U.S.-ROK-Japan Cooperation Dialogue in Tokyo", ja: "公開ダイアローグ：YTL U.S.-ROK-Japan Cooperation Dialogue in Tokyo", ko: "공개 대화: YTL U.S.-ROK-Japan Cooperation Dialogue in Tokyo" },
-      { day: { en: "March 7 (Sat)", ja: "3月7日（土）", ko: "3월 7일 (토)" } },
-      { en: "Japan-America Student Conference (JASC)", ja: "日米学生会議（JASC）", ko: "일미학생회의 (JASC)" },
-      { en: "Meeting with academic experts on trilateral cooperation", ja: "日米韓協力の有識者との面会", ko: "한미일 협력 전문가 면담" },
-      { day: { en: "March 8 (Sun)", ja: "3月8日（日）", ko: "3월 8일 (일)" } },
-      { en: "Public dialogue: Trilateral Sports Diplomacy Dialogue in Tokyo", ja: "公開ダイアローグ：Trilateral Sports Diplomacy Dialogue in Tokyo", ko: "공개 대화: Trilateral Sports Diplomacy Dialogue in Tokyo" }
-    ],
-    gallery: [
-      { src: "tokyo0306-1.jpg", en: "Cooperation Dialogue (March 6)", ja: "協力ダイアローグ（3月6日）", ko: "협력 대화 (3월 6일)" },
-      { src: "tokyo0308-1.jpg", en: "Sports Diplomacy Dialogue (March 8)", ja: "スポーツ外交ダイアローグ（3月8日）", ko: "스포츠 외교 대화 (3월 8일)" }
-    ],
-    video: ["https://youtu.be/sIRlnjUECDs", "https://youtu.be/BWPahOFDPqM"],
-    report: "report-tokyo0308.pdf" }
-];
+// AEIF project activities that open a detail pop-up on the "AEIF Project" page.
+// The Tokyo program is written once (TOKYO_PROGRAM, above KOREA_EVENTS) and shown in both places.
+const AEIF_EVENTS = [TOKYO_PROGRAM];
