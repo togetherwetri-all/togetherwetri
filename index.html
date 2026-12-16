@@ -676,6 +676,16 @@ html[data-lang="ja"] .home-hero h1, html[data-lang="ko"] .home-hero h1 { max-wid
   .recruit-bar .btns { margin-left: 0; }
 }
 .ev-more { display: flex; justify-content: center; margin-top: 24px; }
+/* ---- news posts with photos and links ---- */
+.post.has-img { grid-template-rows: auto auto auto 1fr auto; padding-top: 0; }
+.post.has-img::before { display: none; }
+.post-img { display: block; max-width: none; width: calc(100% + 44px); margin: 0 -22px 6px; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 5px solid var(--c, var(--blue)); }
+.reader-photos { display: grid; gap: 10px; }
+.reader-photos.many { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.reader-photos button { padding: 0; border: 0; background: none; cursor: zoom-in; }
+.reader-photos img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.reader-photos.many img { aspect-ratio: 4 / 3; object-fit: cover; }
+.reader-links { display: flex; flex-wrap: wrap; gap: 10px; }
 </style>
 </head>
 <body>
@@ -1411,6 +1421,7 @@ html[data-lang="ja"] .home-hero h1, html[data-lang="ko"] .home-hero h1 { max-wid
       <nav class="sub-tabs" aria-label="Korea Branch">
         <a href="#korea" data-nav="korea"><span class="en">Overview</span><span class="ja">概要</span><span class="ko">개요</span></a>
         <a href="#korea-events" data-nav="korea-events"><span class="en">Events</span><span class="ja">イベント</span><span class="ko">행사</span></a>
+        <a href="#korea-news" data-nav="korea-news"><span class="en">News</span><span class="ja">ニュース</span><span class="ko">뉴스</span></a>
         <a href="#korea-members" data-nav="korea-members"><span class="en">Members</span><span class="ja">メンバー</span><span class="ko">멤버</span></a>
       </nav>
     </div>
@@ -1495,6 +1506,19 @@ html[data-lang="ja"] .home-hero h1, html[data-lang="ko"] .home-hero h1 { max-wid
     </div>
   </section>
 
+  <section class="block" id="kr-home-news-block" hidden>
+    <div class="wrap">
+      <div class="block-head-row">
+        <div class="block-head">
+          <span class="eyebrow"><svg aria-hidden="true"><use href="#bars"/></svg><span class="en">Latest</span><span class="ja">最新情報</span><span class="ko">최신 소식</span></span>
+          <h2><span class="en">News from the Korea Branch</span><span class="ja">韓国支部のニュース</span><span class="ko">한국 지부 소식</span></h2>
+        </div>
+        <a class="btn ghost" href="#korea-news" data-nav="korea-news"><span class="en">All news</span><span class="ja">すべてのニュース</span><span class="ko">모든 소식</span></a>
+      </div>
+      <div class="posts" id="kr-home-posts"></div>
+    </div>
+  </section>
+
   <section class="block" style="padding-top:8px">
     <div class="wrap">
       <div class="cta"><div class="cta-inner">
@@ -1546,6 +1570,20 @@ html[data-lang="ja"] .home-hero h1, html[data-lang="ko"] .home-hero h1 { max-wid
   </div>
 
   <!-- Members -->
+  <!-- News -->
+  <div class="sub-view" data-view="korea-news" hidden>
+  <section class="block">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="eyebrow"><svg aria-hidden="true"><use href="#bars"/></svg><span class="en">News</span><span class="ja">ニュース</span><span class="ko">뉴스</span></span>
+        <h2><span class="en">Korea Branch news</span><span class="ja">韓国支部のニュース</span><span class="ko">한국 지부 소식</span></h2>
+        <p class="muted"><span class="en">Press releases, media coverage and updates from the Korea Branch.</span><span class="ja">韓国支部のプレスリリース、メディア掲載、お知らせです。</span><span class="ko">한국 지부의 보도자료, 언론 보도, 소식을 전합니다.</span></p>
+      </div>
+      <div class="posts" id="kr-posts-list"></div>
+    </div>
+  </section>
+  </div>
+
   <div class="sub-view" data-view="korea-members" hidden>
   <section class="block">
     <div class="wrap">

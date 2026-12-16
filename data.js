@@ -199,7 +199,9 @@ const POST_CATS = {
   newsletter: { en: "Newsletter", ja: "ニュースレター", ko: "뉴스레터", color: "#142F4C" },
   recap: { en: "Event recap", ja: "イベント報告", ko: "행사 보고", color: "#BE3431" },
   explainer: { en: "Explainer", ja: "解説", ko: "해설", color: "#2C538E" },
-  story: { en: "Member story", ja: "メンバーの声", ko: "멤버 이야기", color: "#28356A" }
+  story: { en: "Member story", ja: "メンバーの声", ko: "멤버 이야기", color: "#28356A" },
+  press: { en: "Press release", ja: "プレスリリース", ko: "보도자료", color: "#BE3431" },
+  media: { en: "In the media", ja: "メディア掲載", ko: "언론 보도", color: "#2E5E7E" }
 };
 // Posts with sample: true are hidden while SHOW_SAMPLE_POSTS is false. Real posts (sample: false) always show.
 const SHOW_SAMPLE_POSTS = false;
@@ -382,6 +384,30 @@ const KOREA_EVENTS = [
     ],
     video: "https://youtu.be/43I2Fiacp_0",
     poster: "poster-gwangju1115.jpg", report: "report-gwangju1115.pdf" }
+];
+
+// ------------------------------------------------------------------
+// Korea Branch news (the "News" tab of the Korea Branch page). Newest posts show first.
+// To add a post: copy the EXAMPLE below, paste it on the line right after "const KOREA_POSTS = [",
+// remove the // at the start of each line, and replace the text.
+//   date     "YYYY-MM-DD" (required)
+//   cat      "press" (press release), "media" (in the media), "recap" (event recap) or "newsletter"
+//   title    required; excerpt = 1-2 sentences shown on the card; body = paragraphs, each in its own "..."
+//   image    cover photo (file name uploaded to the repository); photos = more photos in the article
+//   links    buttons that open other pages, e.g. the original article
+//   source   optional, e.g. the newspaper's name
+// Leave out any line you do not need, but keep the commas between items.
+//
+// EXAMPLE:
+//  { date: "2026-12-15", cat: "press",
+//    title: { en: "English title", ko: "한국어 제목", ja: "日本語のタイトル" },
+//    excerpt: { en: "One or two sentences for the card.", ko: "카드에 표시할 한두 문장." },
+//    body: { en: ["First paragraph.", "Second paragraph."], ko: ["첫 번째 문단.", "두 번째 문단."] },
+//    image: "kr-news-20261215-1.jpg",
+//    photos: ["kr-news-20261215-2.jpg", "kr-news-20261215-3.jpg"],
+//    links: [ { en: "Read the full article", ko: "기사 전문 보기", ja: "記事を読む", url: "https://example.com/article" } ] },
+// ------------------------------------------------------------------
+const KOREA_POSTS = [
 ];
 
 // Korea Branch members (same format as MEMBERS). If empty, "coming soon" is shown.

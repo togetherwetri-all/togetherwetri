@@ -19,7 +19,7 @@ const PAGES = ["home", "about", "japan", "korea", "us", "contact"];
 const SUBS = {
   about: ["about", "about-aeif"],
   japan: ["japan", "japan-events", "japan-news", "japan-members"],
-  korea: ["korea", "korea-events", "korea-members"],
+  korea: ["korea", "korea-events", "korea-news", "korea-members"],
   us: ["us", "us-events", "us-members"]
 };
 const pageOf = (route) => Object.keys(SUBS).find((p) => SUBS[p].includes(route)) || route;
@@ -189,42 +189,72 @@ function renderBranchMembers(prefix) {
 }
 
 /* ---------- posts ---------- */
-function postHTML(p, i) {
+// News lists in data.js: "jp" = POSTS (Japan Branch), "kr" = KOREA_POSTS (Korea Branch)
+const POST_SETS = {
+  jp: () => POSTS,
+  kr: () => (typeof KOREA_POSTS !== "undefined" ? KOREA_POSTS : [])
+};
+const postByKey = (key) => { const [k, i] = String(key).split(":"); return POST_SETS[k] ? POST_SETS[k]()[Number(i)] : null; };
+// posts marked sample: true stay hidden unless SHOW_SAMPLE_POSTS is true in data.js
+const visiblePosts = (set) => {
+  const showSamples = typeof SHOW_SAMPLE_POSTS !== "undefined" && SHOW_SAMPLE_POSTS;
+  return POST_SETS[set]().map((p, i) => [p, set + ":" + i]).filter(([p]) => p && (showSamples || !p.sample))
+    .sort((a, b) => String(b[0].date).localeCompare(String(a[0].date)));
+};
+function postHTML(p, key) {
   const c = POST_CATS[p.cat] || {};
-  return `<button type="button" class="post" data-post="${i}" style="--c:${c.color || "#2C538E"}">
+  const img = p.image ? `<img class="post-img" src="${esc(p.image)}" alt="" loading="lazy">` : "";
+  return `<button type="button" class="post${img ? " has-img" : ""}" data-post="${key}" style="--c:${c.color || "#2C538E"}">
+    ${img}
     <span class="cat">${esc(t(c))}</span>
     <h3>${esc(t(p.title))}</h3>
     <p>${esc(t(p.excerpt))}</p>
     <span class="foot"><span>${fmtLong(p.date)}${p.sample ? " · " + L("Sample", "サンプル", "샘플") : ""}</span><span class="read">${L("Read", "読む", "읽기")} →</span></span>
   </button>`;
 }
+const noPostsHTML = (msg) => `<div style="grid-column:1/-1">${emptyHTML(msg)}</div>`;
 function renderPosts() {
-  // posts marked sample: true stay hidden unless SHOW_SAMPLE_POSTS is true in data.js
-  const showSamples = typeof SHOW_SAMPLE_POSTS !== "undefined" && SHOW_SAMPLE_POSTS;
-  const sorted = POSTS.map((p, i) => [p, i]).filter(([p]) => showSamples || !p.sample)
-    .sort((a, b) => b[0].date.localeCompare(a[0].date));
+  const sorted = visiblePosts("jp");
   const list = sorted.filter(([p]) => postFilter === "all" || p.cat === postFilter);
-  $("#posts-list").innerHTML = list.length ? list.map(([p, i]) => postHTML(p, i)).join("")
-    : `<div style="grid-column:1/-1">${emptyHTML(sorted.length
+  $("#posts-list").innerHTML = list.length ? list.map(([p, k]) => postHTML(p, k)).join("")
+    : noPostsHTML(sorted.length
       ? L("No posts in this category yet.", "このカテゴリーの記事はまだありません。", "이 카테고리에는 아직 글이 없습니다.")
-      : L("Posts are coming soon.", "記事は準備中です。", "글은 준비 중입니다."))}</div>`;
+      : L("Posts are coming soon.", "記事は準備中です。", "글은 준비 중입니다."));
   $("#post-filters").hidden = !sorted.length;
-  $("#home-posts").innerHTML = sorted.slice(0, 3).map(([p, i]) => postHTML(p, i)).join("");
+  $("#home-posts").innerHTML = sorted.slice(0, 3).map(([p, k]) => postHTML(p, k)).join("");
   // the "From the newsletter" block on the Japan Branch overview appears only when there are posts
   const homeBlock = $("#home-posts").closest("section");
   if (homeBlock) homeBlock.hidden = !sorted.length;
-  const cats = [["all", { en: "All", ja: "すべて", ko: "전체" }], ...Object.entries(POST_CATS)];
+  const used = new Set(sorted.map(([p]) => p.cat));
+  const cats = [["all", { en: "All", ja: "すべて", ko: "전체" }], ...Object.entries(POST_CATS).filter(([id]) => used.has(id))];
   $("#post-filters").innerHTML = cats.map(([id, label]) =>
     `<button type="button" id="pf-${id}" data-pf="${id}" aria-pressed="${id === postFilter}">${esc(t(label))}</button>`).join("");
 }
-function openPost(i) {
-  const p = POSTS[i]; if (!p) return;
+function renderKoreaPosts() {
+  const sorted = visiblePosts("kr");
+  $("#kr-posts-list").innerHTML = sorted.length ? sorted.map(([p, k]) => postHTML(p, k)).join("")
+    : noPostsHTML(L("News is coming soon.", "ニュースは準備中です。", "소식은 준비 중입니다."));
+  $("#kr-home-posts").innerHTML = sorted.slice(0, 3).map(([p, k]) => postHTML(p, k)).join("");
+  $("#kr-home-news-block").hidden = !sorted.length;
+}
+function openPost(key) {
+  const p = postByKey(key); if (!p) return;
   $("#reader-cat").textContent = t(POST_CATS[p.cat]);
   $("#reader-cat").style.color = (POST_CATS[p.cat] || {}).color || "";
   $("#reader-title").textContent = t(p.title);
-  $("#reader-meta").textContent = fmtLong(p.date) + (p.sample ? " · " + L("Sample post", "サンプル記事", "샘플 글") : "");
-  $("#reader-body").innerHTML = [].concat(t(p.body) || []).map((para) => `<p>${esc(para)}</p>`).join("");
+  $("#reader-meta").textContent = fmtLong(p.date) + (p.sample ? " · " + L("Sample post", "サンプル記事", "샘플 글") : "") + (p.source ? " · " + t(p.source) : "");
+  const photo = (src) => `<button type="button" data-zoom="${esc(src)}"><img src="${esc(src)}" alt="" loading="lazy"></button>`;
+  const cover = p.image ? `<div class="reader-photos">${photo(p.image)}</div>` : "";
+  const paras = [].concat(t(p.body) || []).filter(Boolean).map((para) => `<p>${esc(para)}</p>`).join("")
+    || (t(p.excerpt) ? `<p>${esc(t(p.excerpt))}</p>` : "");
+  const more = (p.photos || []).filter(Boolean);
+  const gallery = more.length ? `<div class="reader-photos${more.length > 1 ? " many" : ""}">${more.map(photo).join("")}</div>` : "";
+  const links = (p.links || []).filter((x) => x && x.url);
+  const linkBtns = links.length ? `<div class="reader-links">${links.map((x, n) =>
+    `<a class="btn${n ? " ghost" : ""}" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(capOf(x) || L("Read more", "続きを読む", "더 보기"))} ↗</a>`).join("")}</div>` : "";
+  $("#reader-body").innerHTML = cover + paras + gallery + linkBtns;
   openDialog($("#reader"));
+  $("#reader").scrollTop = 0;
 }
 
 /* ---------- recruitment notice (data.js: RECRUIT) ---------- */
@@ -485,7 +515,7 @@ function applyLinks() {
   });
 }
 function renderAll() {
-  renderRecruit(); renderEvents(); renderBranchEvents("kr"); renderBranchEvents("us"); renderPosts(); renderMembers(); renderBranchMembers("kr"); renderBranchMembers("us");
+  renderRecruit(); renderEvents(); renderBranchEvents("kr"); renderKoreaPosts(); renderBranchEvents("us"); renderPosts(); renderMembers(); renderBranchMembers("kr"); renderBranchMembers("us");
   renderTopics(); renderEmails(); renderSubscribe(); setSubmitLabel(); renderSocial();
   $("#c-msg").placeholder = L("How can we help?", "ご用件をご記入ください。", "문의 내용을 입력해 주세요.");
 }
@@ -599,7 +629,8 @@ document.addEventListener("click", (ev) => {
   const evb = ev.target.closest("[data-ev]"); if (evb) { evFilter = evb.dataset.ev; renderEvents(); return; }
   const bf = ev.target.closest("[data-evf]"); if (bf) { brFilter[bf.dataset.evBranch] = bf.dataset.evf; renderBranchEvents(bf.dataset.evBranch); return; }
   const pf = ev.target.closest("[data-pf]"); if (pf) { postFilter = pf.dataset.pf; renderPosts(); return; }
-  const pb = ev.target.closest("[data-post]"); if (pb) { openPost(Number(pb.dataset.post)); return; }
+  const pb = ev.target.closest("[data-post]"); if (pb) { openPost(pb.dataset.post); return; }
+  const zm = ev.target.closest("[data-zoom]"); if (zm) { showImage($("#reader-title").textContent, zm.dataset.zoom, ""); return; }
   const cb = ev.target.closest("[data-copy]"); if (cb) { copyText(cb.dataset.copy === "japan" ? japanEmail() : cb.dataset.copy === "korea" ? koreaEmail() : generalEmail(), cb); return; }
 });
 $("#menu-btn").addEventListener("click", () => {
