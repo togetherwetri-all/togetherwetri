@@ -440,6 +440,20 @@ const KOREA_EVENTS = [
 
 // Korea Branch news (newest first). Format: see NEWS POST under HOW TO WRITE.
 const KOREA_POSTS = [
+  { date: "2026-12-09", cat: "press",
+    title: { en: "Students Propose New Ways for the Republic of Korea, the United States, and Japan to Work Together" },
+    excerpt: { en: "TogetherWeTri joined undergraduate finalists in Seoul for the inaugural “Design the Next Trilateral Initiative” competition, where students proposed new areas for cooperation in 2027." },
+    body: { en: [
+      "TogetherWeTri joined undergraduate finalists in Seoul on Dec. 9, 2026, for the inaugural “Design the Next Trilateral Initiative” competition.",
+      "Hosted by the Republic of Korea’s Ministry of Foreign Affairs, the competition invited Korean, U.S., and Japanese undergraduates studying in the Republic of Korea to propose new areas for cooperation in 2027. Representatives from the U.S. and Japanese embassies in Seoul also attended the final round."
+    ] },
+    image: "kr-news-20261209-1.jpg",
+    photos: ["kr-news-20261209-2.jpeg", "kr-news-20261209-3.jpeg", "kr-news-20261209-4.jpeg", "kr-news-20261209-5.jpeg"],
+    links: [
+      { en: "Download the report (PDF)", "kr-news-20261209-report.pdf" },
+      { en: "Read the press release (in Korean)", url: "https://…" },
+      { en: "Read the press release (in Korean)", url: "https://…" }
+    ] },
 ];
 
 // Korea Branch members, in the order shown on the website.
