@@ -450,7 +450,7 @@ const KOREA_POSTS = [
     image: "kr-news-20261209-1.jpg",
     photos: ["kr-news-20261209-2.jpeg", "kr-news-20261209-3.jpeg", "kr-news-20261209-4.jpeg", "kr-news-20261209-5.jpeg"],
     links: [
-      { en: "Download the report (PDF)", "kr-news-20261209-report.pdf" },
+      { en: "Download the report (PDF)", url: "kr-news-20261209-report.pdf" },
       { en: "Read the press release (in Korean)", url: "https://www.asiatoday.co.kr/kn/view.php?key=20261210010004217" },
       { en: "Read the press release (in Korean)", url: "https://metrotimes.co.kr/View.aspx?No=4354001" }
     ] },
