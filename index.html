@@ -1630,6 +1630,7 @@ html[data-lang="ja"] .home-hero h1, html[data-lang="ko"] .home-hero h1 { max-wid
       <nav class="sub-tabs" aria-label="U.S. Branch">
         <a href="#us" data-nav="us"><span class="en">Overview</span><span class="ja">概要</span><span class="ko">개요</span></a>
         <a href="#us-events" data-nav="us-events"><span class="en">Events</span><span class="ja">イベント</span><span class="ko">행사</span></a>
+        <a href="#us-news" data-nav="us-news"><span class="en">News</span><span class="ja">ニュース</span><span class="ko">뉴스</span></a>
         <a href="#us-members" data-nav="us-members"><span class="en">Members</span><span class="ja">メンバー</span><span class="ko">멤버</span></a>
       </nav>
     </div>
@@ -1699,6 +1700,19 @@ html[data-lang="ja"] .home-hero h1, html[data-lang="ko"] .home-hero h1 { max-wid
     </div>
   </section>
 
+  <section class="block" id="us-home-news-block" hidden>
+    <div class="wrap">
+      <div class="block-head-row">
+        <div class="block-head">
+          <span class="eyebrow"><svg aria-hidden="true"><use href="#bars"/></svg><span class="en">Latest</span><span class="ja">最新情報</span><span class="ko">최신 소식</span></span>
+          <h2><span class="en">News from the U.S. Branch</span><span class="ja">米国支部のニュース</span><span class="ko">미국 지부 소식</span></h2>
+        </div>
+        <a class="btn ghost" href="#us-news" data-nav="us-news"><span class="en">All news</span><span class="ja">すべてのニュース</span><span class="ko">모든 소식</span></a>
+      </div>
+      <div class="posts" id="us-home-posts"></div>
+    </div>
+  </section>
+
   <section class="block" style="padding-top:8px">
     <div class="wrap">
       <div class="cta"><div class="cta-inner">
@@ -1749,6 +1763,20 @@ html[data-lang="ja"] .home-hero h1, html[data-lang="ko"] .home-hero h1 { max-wid
   </div>
 
   <!-- Members -->
+  <!-- News -->
+  <div class="sub-view" data-view="us-news" hidden>
+  <section class="block">
+    <div class="wrap">
+      <div class="block-head">
+        <span class="eyebrow"><svg aria-hidden="true"><use href="#bars"/></svg><span class="en">News</span><span class="ja">ニュース</span><span class="ko">뉴스</span></span>
+        <h2><span class="en">U.S. Branch news</span><span class="ja">米国支部のニュース</span><span class="ko">미국 지부 소식</span></h2>
+        <p class="muted"><span class="en">Press releases, media coverage and updates from the U.S. Branch.</span><span class="ja">米国支部のプレスリリース、メディア掲載、お知らせです。</span><span class="ko">미국 지부의 보도자료, 언론 보도, 소식을 전합니다.</span></p>
+      </div>
+      <div class="posts" id="us-posts-list"></div>
+    </div>
+  </section>
+  </div>
+
   <div class="sub-view" data-view="us-members" hidden>
   <section class="block">
     <div class="wrap">

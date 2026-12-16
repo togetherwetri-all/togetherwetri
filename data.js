@@ -1,31 +1,49 @@
 /* ==================================================================
    TogetherWeTri - site content (data.js)
    ------------------------------------------------------------------
-   Day-to-day updates only need this file.
-   - Email addresses and form settings ............ SITE
-   - Japan Branch members ......................... MEMBERS
-   - Japan Branch events .......................... EVENTS
-   - Japan Branch news / newsletter posts ......... POSTS
-   - Contact form topics .......................... TOPICS
-   - Korea Branch events and members .............. KOREA_EVENTS / KOREA_MEMBERS (near the bottom)
-   - U.S. Branch events and members ............... US_EVENTS / US_MEMBERS (at the bottom)
-   - AEIF project activities (detail pop-ups) ..... AEIF_EVENTS (at the bottom; the Tokyo program is TOKYO_PROGRAM)
+   Day-to-day updates only need this file. Press Ctrl+F (Cmd+F on Mac) and
+   type a name below to jump to it.
+
+   SITE-WIDE SETTINGS
+   - Email addresses, contact form, social media ... SITE
+   - Contact form topics ............................ TOPICS
+   - Recruitment notice ............................. RECRUIT
+   - News categories ................................ POST_CATS
+
+   EACH BRANCH HAS THE SAME THREE LISTS (one per tab on its page)
+                    Events            News              Members
+   - Japan Branch   JAPAN_EVENTS      JAPAN_POSTS       JAPAN_MEMBERS
+   - Korea Branch   KOREA_EVENTS      KOREA_POSTS       KOREA_MEMBERS
+   - U.S. Branch    US_EVENTS         US_POSTS          US_MEMBERS
+   An empty list shows "coming soon" on the website.
+
+   AEIF PROJECT PAGE
+   - Activities with a detail pop-up ................ AEIF_EVENTS
+     (the Tokyo program is written once as TOKYO_PROGRAM, in the Korea Branch
+      section, and shown both there and on the AEIF page)
+
+   HOW TO WRITE AN EVENT, A NEWS POST OR A MEMBER: search for HOW TO WRITE.
 
    Rules
    1. Always wrap text in "double quotes". To use " inside text, write \".
-   2. Separate items with a comma ( , ). A missing comma is the most common mistake.
-   3. Write dates as "2026-11-14" (year-month-day).
+   2. Keep every text on ONE line. Never press Enter inside the quotes.
+   3. Separate items with a comma ( , ). Each item in a list ends with }, .
+   4. Write dates as "2026-11-14" (year-month-day).
       Events whose date has passed move to "Past events" automatically.
-   4. en = English, ja = Japanese, ko = Korean.
-      If ko is missing, the Korean version of the site shows the English text.
-      Example: title: { en: "...", ja: "...", ko: "..." }
-   5. Upload photos and PDFs to the top level of the repository (next to index.html)
-      and write only the file name here.
-   6. The easiest way to add an item is to copy an existing one and edit it.
+   5. en = English, ja = Japanese, ko = Korean.
+      If ja or ko is missing, that language version shows the English text.
+   6. Upload photos and PDFs to the top level of the repository (next to index.html)
+      and write only the file name here, exactly as uploaded (upper/lower case and .jpg/.png count).
+   7. The easiest way to add an item is to copy an existing one and edit it.
 
    If the site goes blank or content disappears after saving, check the commas
-   and quotes near the line number shown in the red bar at the top of the page.
+   and quotes near the line number shown in the red bar at the top of the page,
+   or open data.js -> History on GitHub and restore the previous version.
    ================================================================== */
+
+// ==================================================================
+// SITE-WIDE SETTINGS
+// ==================================================================
 
 const SITE = {
   // General TogetherWeTri email address.
@@ -57,11 +75,24 @@ const SITE = {
   ]
 };
 
-// ------------------------------------------------------------------
+// Choices for "Topic" in the contact form.
+// Topics with to: "japan" go to SITE.japanEmail; topics with to: "korea" go to SITE.koreaEmail. Others go to SITE.email.
+const TOPICS = [
+  { id: "general",     en: "General question",          ja: "一般的なご質問",         ko: "일반 문의" },
+  { id: "japan",       en: "Japan Branch",              ja: "日本支部について",       ko: "일본 지부 관련",       to: "japan" },
+  { id: "korea",       en: "Korea Branch",              ja: "韓国支部について",       ko: "한국 지부 관련",       to: "korea" },
+  { id: "us",          en: "U.S. Branch",               ja: "米国支部について",       ko: "미국 지부 관련" },
+  { id: "event",       en: "Event registration",        ja: "イベント参加申し込み",   ko: "행사 참가 신청",       to: "japan" },
+  { id: "join",        en: "Joining the team",          ja: "運営メンバーへの応募",   ko: "운영 멤버 지원",       to: "japan" },
+  { id: "partnership", en: "Partnership or co-hosting", ja: "連携・共催のご相談",     ko: "협력·공동 개최 제안" },
+  { id: "speaker",     en: "Speaking or mentoring",     ja: "登壇・メンター",         ko: "연사·멘토",            to: "japan" },
+  { id: "media",       en: "Media",                     ja: "取材",                   ko: "언론 문의" },
+  { id: "newsletter",  en: "Newsletter subscription",   ja: "ニュースレター購読",     ko: "뉴스레터 구독",        to: "japan" }
+];
+
 // Recruitment notice. While open is true and the deadline has not passed, it is shown
 // on Home and at the top of the Japan Branch page, and the "Apply" buttons open formUrl.
 // It disappears by itself after the deadline. Set open: false to hide it earlier.
-// ------------------------------------------------------------------
 const RECRUIT = {
   open: true,
   deadline: "2026-12-20T23:59:00+09:00",
@@ -85,26 +116,62 @@ const RECRUIT = {
           ja: "*日本・大韓民国・米国の永住権または国籍を提示できる方のみ応募可能です。人財部には国籍・永住権等の条件はありません。" }
 };
 
-const MEMBERS = [
-  { name: { en: "Sora Yamasaki/Sora Shin", ja: "山﨑蒼空", ko: "신소라" }, role: { en: "Japan Branch Co-Lead/Head of External Affairs", ja: "日本支部共同代表／渉外担当" }, aff: { en: "Japan Institute for Health Security · YTL 2025 Osaka", ja: "国立健康危機管理研究機構 · YTL 2025年" }, bio: { en: "Having grown up in both Japan and Korea, Sora joined TogetherWeTri following her participation in the 2025 Osaka YTL Summit and helped establish its Japan branch. She aims to address healthcare and broader societal challenges from an international perspective, fostering collaboration among people with diverse cultural backgrounds and expertise to create lasting impact.", ja: "日韓両国で育った経験と2025年の大阪YTLサミットへの参加をきっかけにTogetherWeTriに加わり、日本支部の立ち上げに携わりました。異なる文化や専門性を持つ人々との連携を通じて、国際的な視点から医療や社会課題の解決に取り組み、持続的なインパクトを生み出すことを目指しています。" }, photo: "member-sora.jpg" },
-  { name: { en: "Tamaki Hoshi", ja: "星たまき", ko: "호시 타마키" }, role: { en: "Japan Branch Co-Lead/Head of PR", ja: "日本支部共同代表／広報担当" }, aff: { en: "Kotonoha · YTL 2024 Busan", ja: "言の葉 · YTL 2024年" }, bio: { en: "Having grown up in the U.S., Tamaki developed an interest in Japan that extends beyond its borders, inspiring her to apply to YTL. As a writer and researcher, she hopes to contribute her expertise in history, sociology, and ethnography to explore societal challenges from a cross-cultural perspective. She is passionate about bringing diverse perspectives together and fostering a deeper understanding of Japan and its place in the world.", ja: "アメリカで育ち、国境を越えた視点から日本への理解を深めたいという思いからYTLに応募しました。ライター・リサーチャーとして、歴史学・社会学・民族誌学の専門性を活かし、多様な文化的背景や視点を持つ人々との協働を通じて、日本や社会が抱える課題を多角的に捉え、新たな視点やつながりを生み出すことを目指しています。" }, photo: "member-tamaki.jpg" },
-  { name: { en: "Mayu Kitahara", ja: "北原真悠", ko: "키타하라 마유" }, role: { en: "Japan Branch Co-Lead/Head of Strategy and Planning", ja: "日本支部共同代表／戦略・企画担当" }, aff: { en: "Sophia University · YTL 2025 Osaka", ja: "上智大学 · YTL 2025年" }, bio: { en: "", ja: "" }, photo: "member-mayu.jpg" },
-  { name: { en: "Alto Masuda" }, role: { en: "Member", ja: "メンバー", ko: "멤버" }, aff: { en: "", ja: "" }, bio: { en: "", ja: "" }, photo: "member-alto.jpg" },
-  { name: { en: "Jungen Ono", ja: "大野 準元" }, role: { en: "Member", ja: "メンバー", ko: "멤버" }, aff: { en: "Keio University, Graduate School of Economics", ja: "慶應義塾大学 経済学研究科" }, bio: { en: "", ja: "" }, photo: "member-jungen.jpg" },
-  { name: { en: "Haruka Satake", ja: "佐竹春香" }, role: { en: "Member", ja: "メンバー", ko: "멤버" }, aff: { en: "Nikkei Inc.", ja: "日本経済新聞社" }, bio: { en: "", ja: "" }, photo: "member-haruka.jpg" }
-];
-const MEMBERS_ARE_PLACEHOLDERS = false;  // true shows a "Template" note above the member list
+// News categories (the "cat" of a news post) and their colors.
+const POST_CATS = {
+  newsletter: { en: "Newsletter", ja: "ニュースレター", ko: "뉴스레터", color: "#142F4C" },
+  recap: { en: "Event recap", ja: "イベント報告", ko: "행사 보고", color: "#BE3431" },
+  explainer: { en: "Explainer", ja: "解説", ko: "해설", color: "#2C538E" },
+  story: { en: "Member story", ja: "メンバーの声", ko: "멤버 이야기", color: "#28356A" },
+  press: { en: "Press release", ja: "プレスリリース", ko: "보도자료", color: "#BE3431" },
+  media: { en: "In the media", ja: "メディア掲載", ko: "언론 보도", color: "#2E5E7E" }
+};
 
-// Items with sample: true get a "Sample" label. For real events, set sample: false or delete that line.
-// Optional fields shown in the event details (opened by clicking the event title):
-//   participants: { en: "...", ja: "..." }                             number of participants, etc.
-//   schedule: [ { time: "14:00–14:20", en: "...", ja: "..." }, ... ]   program
-//             for multi-day events add a heading: { day: { en: "June 12 (Fri)", ja: "6月12日（金）" } }
-//   gallery: [ { src: "photo.jpg", en: "caption", ja: "caption" }, ... ]   photos from the day
-//   video: "https://youtu.be/..."                                       YouTube video (plays in the page)
-//   organizer / cohost / support / sponsor / partners / lead            credits
-//   poster: "poster.jpg", report: "report.pdf" (or a Google Drive link)
-const EVENTS = [
+// Posts with sample: true are hidden while SHOW_SAMPLE_POSTS is false. Real posts always show.
+const SHOW_SAMPLE_POSTS = false;
+
+// ==================================================================
+// HOW TO WRITE  (the same for all three branches)
+//
+// EVENT  (in JAPAN_EVENTS, KOREA_EVENTS or US_EVENTS) - easiest: copy an existing event and edit it.
+//   Required: date, title, place, desc, format ("In person", "Online" or "Hybrid").
+//   Multi-day event: date: "2026-06-12 ~ 2026-06-13".
+//   Optional (shown when the event title is clicked):
+//     time: "14:00–17:00 JST"      langs: "EN / JP"
+//     participants: { en: "45 participants", ja: "45名が参加" }
+//     organizer / cohost / support / sponsor / partners / lead: { en: "...", ja: "..." }   credits
+//     schedule: [ { time: "14:00–14:20", en: "...", ja: "..." }, ... ]   program
+//               for multi-day events add a heading: { day: { en: "June 12 (Fri)", ja: "6月12日（金）" } }
+//     gallery: [ { src: "photo.jpg", en: "caption", ja: "caption" }, ... ]   photos from the day
+//     video: "https://youtu.be/..."   (several: ["https://...", "https://..."])
+//     poster: "poster.jpg"    report: "report.pdf" (or a Google Drive link)
+//     links: [ { en: "Article", url: "https://..." } ]   media coverage / related links
+//
+// NEWS POST  (in JAPAN_POSTS, KOREA_POSTS or US_POSTS)
+//   Copy these lines, paste them right after "const KOREA_POSTS = [" (or JAPAN_POSTS / US_POSTS),
+//   remove the // at the start of each line, and replace the text:
+//  { date: "2026-12-15", cat: "press",
+//    title: { en: "English title", ja: "日本語のタイトル", ko: "한국어 제목" },
+//    excerpt: { en: "One or two sentences for the card.", ja: "カードに表示する1〜2文。", ko: "카드에 표시할 한두 문장." },
+//    body: { en: ["First paragraph.", "Second paragraph."], ja: ["1段落目。", "2段落目。"], ko: ["첫 번째 문단.", "두 번째 문단."] },
+//    image: "news-20261215-1.jpg",
+//    photos: ["news-20261215-2.jpg", "news-20261215-3.jpg"],
+//    links: [ { en: "Read the full article", ja: "記事を読む", ko: "기사 전문 보기", url: "https://example.com/article" } ] },
+//   cat: "press" (press release), "media" (in the media), "recap" (event recap), "newsletter", "explainer" or "story".
+//   image = cover photo; photos = more photos inside the post; links = buttons to other pages.
+//   Only date, cat and title are required. Delete any line you do not need.
+//
+// MEMBER  (in JAPAN_MEMBERS, KOREA_MEMBERS or US_MEMBERS) - one line per person:
+//  { name: { en: "Name", ja: "氏名", ko: "이름" }, role: { en: "Member", ja: "メンバー", ko: "멤버" }, aff: { en: "University · YTL 2025 Osaka", ja: "大学 · YTL 2025年" }, bio: { en: "One to three sentences.", ja: "1〜3文の紹介。" }, photo: "member-name.jpg" },
+//   The photo file must be uploaded with exactly that name. Until it is, the TogetherWeTri logo shows.
+// ==================================================================
+
+
+// ==================================================================
+// JAPAN BRANCH   (tabs: Events = JAPAN_EVENTS, News = JAPAN_POSTS, Members = JAPAN_MEMBERS)
+// ==================================================================
+
+// Japan Branch events
+const JAPAN_EVENTS = [
   { date: "2026-10-10", time: "14:00–17:00 JST", sample: false,
     title: { en: "Japan-U.S.-ROK Youth Dialogue: Innovation & Resilience", ja: "日米韓の次世代がつくるイノベーションとレジリエンス" },
     place: { en: "Sendai (INTILAQ Tohoku Innovation Center)", ja: "仙台（INTILAQ 東北イノベーションセンター）" }, format: "inperson / online", langs: "EN / JA",
@@ -195,18 +262,8 @@ const EVENTS = [
     photo: "poster-tokyo0306.jpg", report: "report-tokyo0308.pdf"}
 ];
 
-const POST_CATS = {
-  newsletter: { en: "Newsletter", ja: "ニュースレター", ko: "뉴스레터", color: "#142F4C" },
-  recap: { en: "Event recap", ja: "イベント報告", ko: "행사 보고", color: "#BE3431" },
-  explainer: { en: "Explainer", ja: "解説", ko: "해설", color: "#2C538E" },
-  story: { en: "Member story", ja: "メンバーの声", ko: "멤버 이야기", color: "#28356A" },
-  press: { en: "Press release", ja: "プレスリリース", ko: "보도자료", color: "#BE3431" },
-  media: { en: "In the media", ja: "メディア掲載", ko: "언론 보도", color: "#2E5E7E" }
-};
-// Posts with sample: true are hidden while SHOW_SAMPLE_POSTS is false. Real posts (sample: false) always show.
-const SHOW_SAMPLE_POSTS = false;
-
-const POSTS = [
+// Japan Branch news (newest first). Format: see NEWS POST under HOW TO WRITE.
+const JAPAN_POSTS = [
   { date: "2026-10-01", cat: "newsletter", sample: true,
     title: { en: "Japan Branch Newsletter, Issue 1", ja: "日本支部ニュースレター 第1号" },
     excerpt: { en: "Our first issue: who we are, what is coming this autumn, and how to get involved.", ja: "創刊号。私たちの紹介、今秋の予定、参加方法をお届けします。" },
@@ -229,25 +286,23 @@ const POSTS = [
             ja: ["このサンプルを実際のメンバーのストーリーに差し替えてください。YTLサミットに参加する前の期待、考えが変わった瞬間、現在取り組んでいることを書くと伝わりやすくなります。", "4〜5段落程度の短い文章にまとめ、写真があれば添えてください。"] } }
 ];
 
-// Choices for "Topic" in the contact form.
-// Topics with to: "japan" go to SITE.japanEmail; topics with to: "korea" go to SITE.koreaEmail. Others go to SITE.email.
-const TOPICS = [
-  { id: "general",     en: "General question",          ja: "一般的なご質問",         ko: "일반 문의" },
-  { id: "japan",       en: "Japan Branch",              ja: "日本支部について",       ko: "일본 지부 관련",       to: "japan" },
-  { id: "korea",       en: "Korea Branch",              ja: "韓国支部について",       ko: "한국 지부 관련",       to: "korea" },
-  { id: "us",          en: "U.S. Branch",               ja: "米国支部について",       ko: "미국 지부 관련" },
-  { id: "event",       en: "Event registration",        ja: "イベント参加申し込み",   ko: "행사 참가 신청",       to: "japan" },
-  { id: "join",        en: "Joining the team",          ja: "運営メンバーへの応募",   ko: "운영 멤버 지원",       to: "japan" },
-  { id: "partnership", en: "Partnership or co-hosting", ja: "連携・共催のご相談",     ko: "협력·공동 개최 제안" },
-  { id: "speaker",     en: "Speaking or mentoring",     ja: "登壇・メンター",         ko: "연사·멘토",            to: "japan" },
-  { id: "media",       en: "Media",                     ja: "取材",                   ko: "언론 문의" },
-  { id: "newsletter",  en: "Newsletter subscription",   ja: "ニュースレター購読",     ko: "뉴스레터 구독",        to: "japan" }
+// Japan Branch members, in the order shown on the website.
+const JAPAN_MEMBERS = [
+  { name: { en: "Sora Yamasaki/Sora Shin", ja: "山﨑蒼空", ko: "신소라" }, role: { en: "Japan Branch Co-Lead/Head of External Affairs", ja: "日本支部共同代表／渉外担当" }, aff: { en: "Japan Institute for Health Security · YTL 2025 Osaka", ja: "国立健康危機管理研究機構 · YTL 2025年" }, bio: { en: "Having grown up in both Japan and Korea, Sora joined TogetherWeTri following her participation in the 2025 Osaka YTL Summit and helped establish its Japan branch. She aims to address healthcare and broader societal challenges from an international perspective, fostering collaboration among people with diverse cultural backgrounds and expertise to create lasting impact.", ja: "日韓両国で育った経験と2025年の大阪YTLサミットへの参加をきっかけにTogetherWeTriに加わり、日本支部の立ち上げに携わりました。異なる文化や専門性を持つ人々との連携を通じて、国際的な視点から医療や社会課題の解決に取り組み、持続的なインパクトを生み出すことを目指しています。" }, photo: "member-sora.jpg" },
+  { name: { en: "Tamaki Hoshi", ja: "星たまき", ko: "호시 타마키" }, role: { en: "Japan Branch Co-Lead/Head of PR", ja: "日本支部共同代表／広報担当" }, aff: { en: "Kotonoha · YTL 2024 Busan", ja: "言の葉 · YTL 2024年" }, bio: { en: "Having grown up in the U.S., Tamaki developed an interest in Japan that extends beyond its borders, inspiring her to apply to YTL. As a writer and researcher, she hopes to contribute her expertise in history, sociology, and ethnography to explore societal challenges from a cross-cultural perspective. She is passionate about bringing diverse perspectives together and fostering a deeper understanding of Japan and its place in the world.", ja: "アメリカで育ち、国境を越えた視点から日本への理解を深めたいという思いからYTLに応募しました。ライター・リサーチャーとして、歴史学・社会学・民族誌学の専門性を活かし、多様な文化的背景や視点を持つ人々との協働を通じて、日本や社会が抱える課題を多角的に捉え、新たな視点やつながりを生み出すことを目指しています。" }, photo: "member-tamaki.jpg" },
+  { name: { en: "Mayu Kitahara", ja: "北原真悠", ko: "키타하라 마유" }, role: { en: "Japan Branch Co-Lead/Head of Strategy and Planning", ja: "日本支部共同代表／戦略・企画担当" }, aff: { en: "Sophia University · YTL 2025 Osaka", ja: "上智大学 · YTL 2025年" }, bio: { en: "", ja: "" }, photo: "member-mayu.jpg" },
+  { name: { en: "Alto Masuda" }, role: { en: "Member", ja: "メンバー", ko: "멤버" }, aff: { en: "", ja: "" }, bio: { en: "", ja: "" }, photo: "member-alto.jpg" },
+  { name: { en: "Jungen Ono", ja: "大野 準元" }, role: { en: "Member", ja: "メンバー", ko: "멤버" }, aff: { en: "Keio University, Graduate School of Economics", ja: "慶應義塾大学 経済学研究科" }, bio: { en: "", ja: "" }, photo: "member-jungen.jpg" },
+  { name: { en: "Haruka Satake", ja: "佐竹春香" }, role: { en: "Member", ja: "メンバー", ko: "멤버" }, aff: { en: "Nikkei Inc.", ja: "日本経済新聞社" }, bio: { en: "", ja: "" }, photo: "member-haruka.jpg" }
 ];
 
-// ------------------------------------------------------------------
-// Tokyo Trilateral Engagement Program (March 4–8, 2026).
-// Shown in the Korea Branch events and on the "AEIF Project" page (AEIF_EVENTS at the bottom).
-// ------------------------------------------------------------------
+
+// ==================================================================
+// KOREA BRANCH   (tabs: Events = KOREA_EVENTS, News = KOREA_POSTS, Members = KOREA_MEMBERS)
+// ==================================================================
+
+// Tokyo Trilateral Engagement Program (March 4–8, 2026). Written once here and used in
+// KOREA_EVENTS (below) and on the AEIF Project page (AEIF_EVENTS at the bottom).
 const TOKYO_PROGRAM =
   { date: "2026-03-04 ~ 2026-03-08", format: "In person", langs: "EN",
     title: { en: "Tokyo Trilateral Engagement Program", ja: "東京トライラテラル・エンゲージメント・プログラム", ko: "도쿄 한미일 교류 프로그램" },
@@ -285,10 +340,7 @@ const TOKYO_PROGRAM =
     video: ["https://youtu.be/sIRlnjUECDs", "https://youtu.be/BWPahOFDPqM"],
     report: "report-tokyo0304.pdf" };
 
-// ------------------------------------------------------------------
-// Korea Branch events (same format as EVENTS above; add Korean text with ko).
-//   links: [ { en: "...", ja: "...", ko: "...", url: "https://..." } ]   media coverage / related links
-// ------------------------------------------------------------------
+// Korea Branch events
 const KOREA_EVENTS = [
   { date: "2026-08-12", time: "12:00–15:30 KST", format: "In person", langs: "EN / KO",
     title: { en: "2026 TogetherWeTri Seoul Vision Forum: Youth, AI, and Economic Security in U.S.–ROK–Japan Trilateral Cooperation",
@@ -386,32 +438,11 @@ const KOREA_EVENTS = [
     poster: "poster-gwangju1115.jpg", report: "report-gwangju1115.pdf" }
 ];
 
-// ------------------------------------------------------------------
-// Korea Branch news (the "News" tab of the Korea Branch page). Newest posts show first.
-// To add a post: copy the EXAMPLE below, paste it on the line right after "const KOREA_POSTS = [",
-// remove the // at the start of each line, and replace the text.
-//   date     "YYYY-MM-DD" (required)
-//   cat      "press" (press release), "media" (in the media), "recap" (event recap) or "newsletter"
-//   title    required; excerpt = 1-2 sentences shown on the card; body = paragraphs, each in its own "..."
-//   image    cover photo (file name uploaded to the repository); photos = more photos in the article
-//   links    buttons that open other pages, e.g. the original article
-//   source   optional, e.g. the newspaper's name
-// Leave out any line you do not need, but keep the commas between items.
-//
-// EXAMPLE:
-//  { date: "2026-12-15", cat: "press",
-//    title: { en: "English title", ko: "한국어 제목", ja: "日本語のタイトル" },
-//    excerpt: { en: "One or two sentences for the card.", ko: "카드에 표시할 한두 문장." },
-//    body: { en: ["First paragraph.", "Second paragraph."], ko: ["첫 번째 문단.", "두 번째 문단."] },
-//    image: "kr-news-20261215-1.jpg",
-//    photos: ["kr-news-20261215-2.jpg", "kr-news-20261215-3.jpg"],
-//    links: [ { en: "Read the full article", ko: "기사 전문 보기", ja: "記事を読む", url: "https://example.com/article" } ] },
-// ------------------------------------------------------------------
+// Korea Branch news (newest first). Format: see NEWS POST under HOW TO WRITE.
 const KOREA_POSTS = [
 ];
 
-// Korea Branch members (same format as MEMBERS). If empty, "coming soon" is shown.
-// Example: { name: { en: "Name", ja: "氏名", ko: "이름" }, role: { en: "Co-founder", ja: "共同創設者", ko: "공동 창립자" }, aff: { en: "...", ja: "...", ko: "..." }, bio: { en: "...", ja: "...", ko: "..." }, photo: "" },
+// Korea Branch members, in the order shown on the website.
 const KOREA_MEMBERS = [
   { name: { en: "Gabin Kim", ja: "Gabin Kim", ko: "김가빈" }, role: { en: "Co-founder · Outreach Lead", ja: "共同創設者・アウトリーチ担当" }, aff: { en: "Korea International Cooperation Agency (KOICA) · YTL 2024", ja: "韓国国際協力団（KOICA） · YTL 2024年", ko: "한국국제협력단(KOICA) · YTL 2024" }, bio: { en: "", ja: "", ko: "" }, photo: "member-gabin.jpg" },
   { name: { en: "Seungbeom Ryan Son", ja: "Seungbeom Ryan Son", ko: "손승범" }, role: { en: "Co-founder · Project Operations Lead", ja: "共同創設者・プロジェクト運営リード" }, aff: { en: "Seoul National University · YTL 2024", ja: "ソウル大学校 · YTL 2024年", ko: "서울대학교 · YTL 2024" }, bio: { en: "Following his experience at the 2024 Busan YTL Summit, Ryan co-founded TogetherWeTri to turn the connections formed through YTL into lasting collaboration among emerging leaders from the ROK, Japan, and the U.S. His interests span international cooperation, international law, and energy policy, with a particular focus on economic security and trilateral cooperation."}, photo: "member-ryan.jpg" },
@@ -421,7 +452,12 @@ const KOREA_MEMBERS = [
   { name: {en: "Byungjoon (Eric) Yoo"}, role: {en: "Member", ja: "メンバー", ko: "멤버"}, aff: {en: "University of Oxford · YTL 2025 Osaka", ja: "オックスフォード大学 · YTL 2025年", ko: "옥스퍼드대학교 · YTL 2025"}, bio: {en: "Born in the United States and raised in Korea, Eric joined TogetherWeTri after his participation in the 2025 Osaka YTL Summit. His interest in comparative and international education resonated with WeTri's emphasis on trilateral dialogue; thus, he aims to foster productive dialogue on digital educational transformation and educational cooperation.", ja: "米国で生まれ韓国で育ち、2025年の大阪YTLサミットへの参加後にTogetherWeTriに加わりました。比較・国際教育への関心がWeTriの日米韓対話の理念と重なることから、教育のデジタル変革と教育協力をめぐる建設的な対話を育むことを目指しています。"}, photo: "member-eric.png" }
 ];
 
-// U.S. Branch events and members (same format as EVENTS and MEMBERS).
+
+// ==================================================================
+// U.S. BRANCH   (tabs: Events = US_EVENTS, News = US_POSTS, Members = US_MEMBERS)
+// ==================================================================
+
+// U.S. Branch events
 const US_EVENTS = [
    { date: "2026-04-15", time: "5:00–6:15 PM EDT", format: "In person", langs: "EN",
     title: { en: "Sustaining Trilateralism: People-to-People Diplomacy and the Future of US-ROK-Japan Relations",
@@ -444,15 +480,23 @@ const US_EVENTS = [
     poster: "poster-boston0415.jpg" }
    
 ];
+
+// U.S. Branch news (newest first). Format: see NEWS POST under HOW TO WRITE.
+const US_POSTS = [
+];
+
+// U.S. Branch members, in the order shown on the website.
 const US_MEMBERS = [
-  // The two lines starting with // are hidden. To show one, remove the // at its start.
+  // Lines starting with // are hidden. To show one, remove the // at its start.
   // { name: { en: "Matthew F. Fleming"}, role: { en: "ROLE", ja: "役職" }, aff: { en: "Affiliation · YTL 2024 Busan", ja: "所属 · YTL 2024年" }, bio: { en: "One or two sentences about this person's focus and why they joined.", ja: "専門分野や参加のきっかけを1〜2文で紹介します。" }, photo: "" },
   // { name: { en: "Deborah Jeong" }, role: { en: "ROLE", ja: "役職" }, aff: { en: "Affiliation · YTL 2024 Busan", ja: "所属 · YTL 2024年" }, bio: { en: "One or two sentences about this person's focus and why they joined.", ja: "専門分野や参加のきっかけを1〜2文で紹介します。" }, photo: "" },
   { name: {en: "Jeremy Hicks"}, role: {en: "Member", ja: "メンバー", ko: "멤버"}, aff: {en: "Oklahoma State University, M.S. Global Studies · YTL 2024 Busan", ja: "オクラホマ州立大学（グローバル・スタディーズ修士） · YTL 2024年"}, bio: {en: "Jeremy officially entered the U.S.-ROK-Japan trilateral community by participating in the 2024 Busan YTL Summit. There, he collaborated with TWT's founding members, who later extended an invitation for him to establish TWT's U.S. Branch. Jeremy's goal is to help strengthen and advance U.S.-ROK-Japan relations into one of the world's strongest partnerships, with the long-term vision of evolving the trilateral relationship into a formal alliance.", ja: "2024年の釜山YTLサミットへの参加を機に、日米韓のコミュニティに本格的に加わりました。サミットでTWTの創設メンバーと協働したことがきっかけとなり、のちにTWT米国支部の立ち上げを任されました。日米韓関係を世界で最も強固なパートナーシップの一つへと発展させ、長期的には正式な同盟へと進化させることを目指しています。"}, photo: "member-jeremy.jpg" }
 ];
 
 
+// ==================================================================
+// AEIF PROJECT PAGE
+// ==================================================================
 
-// AEIF project activities that open a detail pop-up on the "AEIF Project" page.
-// The Tokyo program is written once (TOKYO_PROGRAM, above KOREA_EVENTS) and shown in both places.
+// Activities that open a detail pop-up on the "AEIF Project" page (same format as events).
 const AEIF_EVENTS = [TOKYO_PROGRAM];

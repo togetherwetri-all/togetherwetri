@@ -1,7 +1,7 @@
 /* TogetherWeTri — site logic. You normally do not need to edit this file; update content in data.js. */
 
 /* If data.js has a typo, show where instead of a half-broken page */
-if (window.__dataError || typeof SITE === "undefined" || typeof EVENTS === "undefined" || typeof MEMBERS === "undefined" || typeof POSTS === "undefined" || typeof TOPICS === "undefined") {
+if (window.__dataError || typeof SITE === "undefined" || typeof JAPAN_EVENTS === "undefined" || typeof JAPAN_MEMBERS === "undefined" || typeof JAPAN_POSTS === "undefined" || typeof TOPICS === "undefined") {
   const err = window.__dataError;
   const bar = document.createElement("div");
   bar.className = "data-error"; bar.setAttribute("role", "alert");
@@ -20,7 +20,7 @@ const SUBS = {
   about: ["about", "about-aeif"],
   japan: ["japan", "japan-events", "japan-news", "japan-members"],
   korea: ["korea", "korea-events", "korea-news", "korea-members"],
-  us: ["us", "us-events", "us-members"]
+  us: ["us", "us-events", "us-news", "us-members"]
 };
 const pageOf = (route) => Object.keys(SUBS).find((p) => SUBS[p].includes(route)) || route;
 // Addresses used by the old sites keep working
@@ -29,9 +29,9 @@ let LANG = "en";
 let evFilter = "upcoming";
 let postFilter = "all";
 const TODAY = new Date(); TODAY.setHours(0, 0, 0, 0);
-// Event lists in data.js: "jp" = EVENTS (Japan), "kr" = KOREA_EVENTS (Korea), "us" = US_EVENTS, "aeif" = AEIF_EVENTS
+// Event lists in data.js: "jp" = JAPAN_EVENTS, "kr" = KOREA_EVENTS, "us" = US_EVENTS, "aeif" = AEIF_EVENTS
 const EV_SETS = {
-  jp: { list: () => EVENTS, topic: "event" },
+  jp: { list: () => JAPAN_EVENTS, topic: "event" },
   kr: { list: () => (typeof KOREA_EVENTS !== "undefined" ? KOREA_EVENTS : []), topic: "korea" },
   us: { list: () => (typeof US_EVENTS !== "undefined" ? US_EVENTS : []), topic: "us" },
   aeif: { list: () => (typeof AEIF_EVENTS !== "undefined" ? AEIF_EVENTS : []), topic: "general" }
@@ -140,8 +140,8 @@ function eventHTML(e) {
 const emptyHTML = (msg) => `<div class="empty"><img src="haru.png" alt=""><span>${msg}</span></div>`;
 
 function renderEvents() {
-  const up = EVENTS.filter((e) => evEnd(e) >= TODAY).sort((a, b) => a.date.localeCompare(b.date));
-  const past = EVENTS.filter((e) => evEnd(e) < TODAY).sort((a, b) => b.date.localeCompare(a.date));
+  const up = JAPAN_EVENTS.filter((e) => evEnd(e) >= TODAY).sort((a, b) => a.date.localeCompare(b.date));
+  const past = JAPAN_EVENTS.filter((e) => evEnd(e) < TODAY).sort((a, b) => b.date.localeCompare(a.date));
   const list = evFilter === "upcoming" ? up : past;
   $("#events-list").innerHTML = list.length ? list.map(eventHTML).join("")
     : emptyHTML(evFilter === "upcoming"
@@ -189,10 +189,11 @@ function renderBranchMembers(prefix) {
 }
 
 /* ---------- posts ---------- */
-// News lists in data.js: "jp" = POSTS (Japan Branch), "kr" = KOREA_POSTS (Korea Branch)
+// News lists in data.js: "jp" = JAPAN_POSTS, "kr" = KOREA_POSTS, "us" = US_POSTS
 const POST_SETS = {
-  jp: () => POSTS,
-  kr: () => (typeof KOREA_POSTS !== "undefined" ? KOREA_POSTS : [])
+  jp: () => JAPAN_POSTS,
+  kr: () => (typeof KOREA_POSTS !== "undefined" ? KOREA_POSTS : []),
+  us: () => (typeof US_POSTS !== "undefined" ? US_POSTS : [])
 };
 const postByKey = (key) => { const [k, i] = String(key).split(":"); return POST_SETS[k] ? POST_SETS[k]()[Number(i)] : null; };
 // posts marked sample: true stay hidden unless SHOW_SAMPLE_POSTS is true in data.js
@@ -230,12 +231,13 @@ function renderPosts() {
   $("#post-filters").innerHTML = cats.map(([id, label]) =>
     `<button type="button" id="pf-${id}" data-pf="${id}" aria-pressed="${id === postFilter}">${esc(t(label))}</button>`).join("");
 }
-function renderKoreaPosts() {
-  const sorted = visiblePosts("kr");
-  $("#kr-posts-list").innerHTML = sorted.length ? sorted.map(([p, k]) => postHTML(p, k)).join("")
+// Korea / U.S. branch news: the News tab, plus "latest news" on the overview when there are posts
+function renderBranchPosts(prefix) {
+  const sorted = visiblePosts(prefix);
+  $("#" + prefix + "-posts-list").innerHTML = sorted.length ? sorted.map(([p, k]) => postHTML(p, k)).join("")
     : noPostsHTML(L("News is coming soon.", "ニュースは準備中です。", "소식은 준비 중입니다."));
-  $("#kr-home-posts").innerHTML = sorted.slice(0, 3).map(([p, k]) => postHTML(p, k)).join("");
-  $("#kr-home-news-block").hidden = !sorted.length;
+  $("#" + prefix + "-home-posts").innerHTML = sorted.slice(0, 3).map(([p, k]) => postHTML(p, k)).join("");
+  $("#" + prefix + "-home-news-block").hidden = !sorted.length;
 }
 function openPost(key) {
   const p = postByKey(key); if (!p) return;
@@ -309,8 +311,9 @@ function renderRecruit() {
 
 /* ---------- members ---------- */
 function renderMembers() {
-  $("#members-note").hidden = !(typeof MEMBERS_ARE_PLACEHOLDERS !== "undefined" && MEMBERS_ARE_PLACEHOLDERS);
-  $("#members").innerHTML = MEMBERS.map(memberCard).join("");
+  $("#members-note").hidden = true;
+  $("#members").innerHTML = JAPAN_MEMBERS.length ? JAPAN_MEMBERS.map(memberCard).join("")
+    : `<div style="grid-column:1/-1">${emptyHTML(L("Member profiles are coming soon.", "メンバー紹介は準備中です。", "멤버 소개는 준비 중입니다."))}</div>`;
 }
 
 /* ---------- event details (schedule, photos, video) ---------- */
@@ -515,7 +518,7 @@ function applyLinks() {
   });
 }
 function renderAll() {
-  renderRecruit(); renderEvents(); renderBranchEvents("kr"); renderKoreaPosts(); renderBranchEvents("us"); renderPosts(); renderMembers(); renderBranchMembers("kr"); renderBranchMembers("us");
+  renderRecruit(); renderEvents(); renderBranchEvents("kr"); renderBranchPosts("kr"); renderBranchPosts("us"); renderBranchEvents("us"); renderPosts(); renderMembers(); renderBranchMembers("kr"); renderBranchMembers("us");
   renderTopics(); renderEmails(); renderSubscribe(); setSubmitLabel(); renderSocial();
   $("#c-msg").placeholder = L("How can we help?", "ご用件をご記入ください。", "문의 내용을 입력해 주세요.");
 }

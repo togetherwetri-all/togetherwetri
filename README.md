@@ -11,7 +11,7 @@ Live at https://togetherwetri-all.github.io/togetherwetri/
 | About us | `#about` / `#about-aeif` | Two tabs: "About us" and "AEIF Project" |
 | Japan Branch | `#japan` | Overview, Events (`#japan-events`), News (`#japan-news`), Members (`#japan-members`) |
 | Korea Branch | `#korea` | Overview, Events (`#korea-events`), News (`#korea-news`), Members (`#korea-members`) |
-| U.S. Branch | `#us` | Overview, Events (`#us-events`), Members (`#us-members`) |
+| U.S. Branch | `#us` | Overview, Events (`#us-events`), News (`#us-news`), Members (`#us-members`) |
 | Contact | `#contact` | Contact form, branch email addresses, ways to get involved, FAQ |
 
 Old addresses such as `#aeif`, `#events` and `#news` still work and open the matching page.
@@ -20,10 +20,19 @@ Old addresses such as `#aeif`, `#events` and `#news` still work and open the mat
 
 For everyday updates, edit **data.js only**. Instructions are written at the top of the file.
 
+Every branch has the same three lists, one per tab on its page:
+
+| Branch | Events | News | Members |
+|---|---|---|---|
+| Japan | `JAPAN_EVENTS` | `JAPAN_POSTS` | `JAPAN_MEMBERS` |
+| Korea | `KOREA_EVENTS` | `KOREA_POSTS` | `KOREA_MEMBERS` |
+| U.S. | `US_EVENTS` | `US_POSTS` | `US_MEMBERS` |
+
+
 - Email addresses, form, social media: `SITE` (`email` general, `japanEmail` Japan Branch, `koreaEmail` Korea Branch)
-- Japan Branch members, events, news: `MEMBERS`, `EVENTS`, `POSTS`
+- Japan Branch events, news and members: `JAPAN_EVENTS`, `JAPAN_POSTS`, `JAPAN_MEMBERS`
 - Korea Branch events, news and members: `KOREA_EVENTS`, `KOREA_POSTS`, `KOREA_MEMBERS`
-- U.S. Branch events and members: `US_EVENTS`, `US_MEMBERS`
+- U.S. Branch events, news and members: `US_EVENTS`, `US_POSTS`, `US_MEMBERS`
 - AEIF activities with a detail pop-up (Tokyo program): `AEIF_EVENTS`
 - Contact form topics: `TOPICS` (`to: "japan"` goes to the Japan Branch address, `to: "korea"` to the Korea Branch address)
 
@@ -43,7 +52,7 @@ GitHub's browser upload accepts files up to 25 MB, so compress large PDFs before
 3. **Add the post.** Open `data.js`, click the pencil icon, and press Ctrl+F (⌘+F on Mac) to find `const KOREA_POSTS`.
    Copy the EXAMPLE lines just above it, paste them on the line right after `const KOREA_POSTS = [`,
    delete the `//` at the start of each pasted line, and replace the text, file names and link.
-   (For the Japan Branch, do the same in `const POSTS`.)
+   (For the other branches, do the same in `const JAPAN_POSTS` or `const US_POSTS`.)
 4. **Save.** Click **Commit changes**. After 1–2 minutes, reload the site (Ctrl+Shift+R / ⌘+Shift+R) and open
    Korea Branch → News.
 
